@@ -31,8 +31,8 @@ function Body() {
           </p>
           <p>
             I built the website on my own, and coded the boarding pass and bouquet builder with Claude Code before
-            handing them to engineers. They connected the backend and databases, but left the frontend almost exactly
-            as I designed it.
+            handing them to engineers. They connected the backend and databases, but left my frontend almost exactly
+            as designed.
           </p>
         </Prose>
         <Figure src={img("hackers-tees.jpg")} alt="Four hackers wearing the MHacks 2026 t-shirt at their table" wide />
@@ -51,8 +51,8 @@ function Body() {
           <p>
             We explored a few directions early on, from Bauhaus geometry to pattern-making and puzzles to soft
             gradients and flowers. The one we chose mixes technology with Michigan&apos;s flora. The apple blossom,
-            Michigan&apos;s state flower, became the anchor because it tied most directly to the university. The tech
-            side comes through ASCII and pixel art, so every flower looks like it&apos;s being rendered by a machine.
+            Michigan&apos;s state flower, became the anchor because the blossom tied most directly to the university. The tech
+            side comes through ASCII and pixel art, so every flower looks machine-rendered.
           </p>
         </Prose>
         <Figure src={img("banner.jpg")} alt="The MHacks 2026 banner: the wordmark over blurred pink and blue blossoms" wide />
@@ -69,7 +69,7 @@ function Body() {
             from giving feedback back and forth on every piece.
           </p>
           <p>
-            Social posters were where that showed most. I designed many of them. Each series had its own job, from countdowns in pixel type to speaker
+            Social posters were where that showed most. I designed many of them. Each series did a different job, from countdowns in pixel type to speaker
             reveals and sponsor thank-yous, but they all drew on the same blossoms, grids, screen textures and paper
             labels.
           </p>
@@ -90,7 +90,7 @@ function Body() {
         <Prose>
           <p>
             I designed and built mhacks.org myself. The hero is a blurred photo of a garden. Moving your cursor drags a
-            small lens across it that reveals the scene as a grid of ASCII dots, like looking at nature through a
+            small lens across the photo that reveals the scene as a grid of ASCII dots, like looking at nature through a
             machine. Below the hero, sections stack and slide over each other as you scroll.
           </p>
         </Prose>
@@ -102,7 +102,7 @@ function Body() {
         <Prose>
           <p>
             Both games were for marketing. Accepted hackers could make their own virtual boarding pass, with their name,
-            departure city, backdrop, typeface and a bouquet sticker, then download it to post on social media. Every
+            departure city, backdrop, typeface and a bouquet sticker, then download the pass to post on social media. Every
             share announced MHacks to their followers.
           </p>
         </Prose>
@@ -111,7 +111,7 @@ function Body() {
         <Subhead>A bouquet that ends up on the big screen</Subhead>
         <Prose>
           <p>
-            The bouquet builder lets anyone arrange Michigan wildflowers in a vase and keep it as a die-cut sticker. My
+            The bouquet builder lets anyone arrange Michigan wildflowers in a vase and keep the bouquet as a die-cut sticker. My
             teammate drew the flowers and vases, and I turned them into a working experience. During the hackathon,
             people&apos;s bouquets decorated the slide deck and the live site, which gave the event a small personal
             touch.
@@ -125,7 +125,7 @@ function Body() {
         <Subhead>A pass for check-in and every meal</Subhead>
         <Prose>
           <p>
-            Every hacker carried a branded Apple Wallet pass. It got them through check-in and was
+            Every hacker carried a branded Apple Wallet pass. The pass got them through check-in and was
             scanned again for food throughout the weekend.
           </p>
         </Prose>
@@ -169,7 +169,7 @@ function Body() {
           <p>
             <strong>Agree on why before you design anything.</strong> With four designers at different levels, the
             asset library and the shared idea of tech meeting Michigan flora did more for consistency than any checklist
-            could. It let people make their own calls and still land in the same world.
+            could. That shared idea let people make their own calls and still land in the same world.
           </p>
           <p>
             <strong>Designing in code shortens the handoff.</strong> Because I built the website and games myself,

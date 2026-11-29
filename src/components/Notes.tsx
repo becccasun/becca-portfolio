@@ -69,7 +69,7 @@ function Compose() {
       </div>
       <p className={s.status} role="status">
         {state === "sent"
-          ? "Thank you! It'll show up here once I've read it."
+          ? "Thank you! Your note will show up here once I've read through."
           : state === "error"
             ? "That didn't go through. Try again in a moment?"
             : left <= 20

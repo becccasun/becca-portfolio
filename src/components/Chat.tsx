@@ -223,7 +223,7 @@ export default function Chat() {
 
     if (STATIC_EXPORT) {
       // This copy of the site is static files only (GitHub Pages), so there's no server to answer.
-      write("The chat needs a server, so it's switched off on this copy of the site. You can reach me at beccasun@umich.edu.", true);
+      write("This copy of the site has no server, so the chat is switched off here. You can reach me at beccasun@umich.edu.", true);
       setBusy(false);
       abort.current = null;
       return;

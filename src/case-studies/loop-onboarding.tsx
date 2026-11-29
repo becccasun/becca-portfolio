@@ -31,7 +31,7 @@ const sections = [
   { id: "waiting-room", title: "The waiting room" },
   { id: "testing", title: "Testing" },
   { id: "process", title: "How I worked" },
-  { id: "status", title: "Where it stands" },
+  { id: "status", title: "Where the project stands" },
   { id: "reflection", title: "Reflection" },
 ];
 
@@ -45,8 +45,8 @@ function Body() {
             corporate cards, low FX rates, global accounts and expense management.
           </p>
           <p>
-            Before a business can use any of that, it has to apply. Someone from the business fills in its details,
-            its legal and ownership structure, tax ID, industry, what it sells, and its yearly revenue and spend. Then
+            Every business has to apply before using any of that. Someone from the business fills in the company
+            details: legal and ownership structure, tax ID, industry, what the company sells, and yearly revenue and spend. Then
             every key person (owners, directors, signing officers) verifies their identity. Loop&apos;s risk team runs
             a background check and a KYB/KYC review, and only after approval can the business open an account and
             apply for a credit limit.
@@ -95,7 +95,7 @@ function Body() {
         <Prose>
           <p>
             The old version was cluttered, leaned on long text instructions, and was out of date: some compliance
-            questions had been added since it was built, and some it still asked were no longer collected. On top
+            questions had been added since the form was built, and the form still asked some that were no longer collected. On top
             of that, the contacts section was the number one thing customers complained about. Four problems came up
             again and again.
           </p>
@@ -128,7 +128,7 @@ function Body() {
           caption="The old design, before my redesign."
           alt="Business contacts step with dense instructions"
           marks={[
-            { x: 30.5, y: 30.5, note: "Who to add, how to add yourself and which roles to pick are all packed into one block of instructions, so it is hard to tell what the page is asking." },
+            { x: 30.5, y: 30.5, note: "Who to add, how to add yourself and which roles to pick are all packed into one block of instructions, so the page's question is hard to make out." },
             { x: 48.5, y: 70.8, note: "Many applicants didn't realise they had to add themselves as a key contact. The mistakes showed up later as wrong or badly formatted entries." },
           ]}
         />
@@ -145,7 +145,7 @@ function Body() {
         />
 
         <Table
-          head={["Problem", "What the applicant sees", "What it costs Loop"]}
+          head={["Problem", "What the applicant sees", "The cost to Loop"]}
           rows={[
             ["No input validation", "Moves on with a typo and finds out days later", "Reviews stall on bad IDs; easier for bots to get through"],
             ["One flow for all", "Long form full of questions that don't apply", "Early drop-off"],
@@ -156,7 +156,7 @@ function Body() {
       </Section>
 
       <Section id="research" title="Applicants were finding out too late">
-        <Subhead>Listening to the people closest to it</Subhead>
+        <Subhead>Listening to the people closest to the flow</Subhead>
         <Prose>
           <ul>
             <li>
@@ -166,7 +166,7 @@ function Body() {
             </li>
             <li>
               <strong>Compliance</strong> owned the rules for who has to verify their identity and who needs to give
-              an SIN or SSN. Most of it lived in long federal PDFs, and it changes with the type of business.
+              an SIN or SSN. Most of those rules lived in long federal PDFs, and they change with the type of business.
             </li>
             <li>
               <strong>Risk</strong> saw the other end: applications from businesses Loop could never serve, like
@@ -175,7 +175,7 @@ function Body() {
             </li>
             <li>
               <strong>Clients.</strong> I sat in on three client calls. Loop&apos;s customer service team works
-              closely with its clients, and they were happy to tell us what was confusing.
+              closely with clients, and they were happy to tell us what was confusing.
             </li>
           </ul>
           <p>
@@ -184,10 +184,10 @@ function Body() {
           </p>
         </Prose>
 
-        <Subhead>How other fintechs do it</Subhead>
+        <Subhead>How other fintechs handle onboarding</Subhead>
         <Prose>
           <p>
-            I signed up for real accounts at Mercury, Ramp (US and Canada), Float, Venn and Column, screenshotted every
+            I signed up for accounts at Mercury, Ramp (US and Canada), Float, Venn and Column, screenshotted every
             step and compared the patterns. Almost all of them screen for eligibility at the very start. Venn also
             checks the business number against the Canadian Business Registry while you type, and most of them show a
             step list with an estimated time up front. Loop had none of these.
@@ -203,7 +203,7 @@ function Body() {
               pins: [{ x: 76.7, y: 36 }, { x: 49, y: 73.5 }],
               note: {
                 title: "Errors you can't miss",
-                points: ["Every missing field is flagged in place, in one colour", "Helper text says what to write before you get it wrong"],
+                points: ["Every missing field is flagged in place, in one colour", "Helper text says what to write before you make a mistake"],
               },
             },
             {
@@ -258,8 +258,8 @@ function Body() {
                 <Prose>
           <p>
             The team&apos;s first worry was that an eligibility check would make a long flow even longer: applicants
-            would answer the eligibility questions and then still fill in all the business and ownership details
-            after it. That worry shaped the rest of the design. Every answer in the check had to be reused later, so
+            would answer the eligibility questions and then still fill in all the business and ownership details.
+            That worry shaped the rest of the design. Every answer in the check had to be reused later, so
             the check pays for itself.
           </p>
           <p>
@@ -270,7 +270,7 @@ function Body() {
           chose=""
           options={[
             { name: "Hard no", note: "Restricted industries such as cannabis, gambling or crypto, and Quebec sole proprietorships, end at a clear exit with a way to contact support." },
-            { name: "Soft no", note: "Pre-revenue businesses aren't turned away. They're asked to show they're real and funded, for example a statement with at least $25,000 available." },
+            { name: "Soft no", note: "Pre-revenue businesses aren't turned away. They're asked to show they're a legitimate, funded business, for example a statement with at least $25,000 available." },
             { name: "Show us more", note: "Some structures need an extra document: proof of operations for sole proprietorships and partnerships, an ownership chart when there's a related business." },
           ]}
         />
@@ -297,14 +297,14 @@ function Body() {
         <Prose>
           <p>
             One of the first things we ask for is the business&apos;s name or tax ID. While the applicant answers the
-            rest of the eligibility questions, the backend looks the business up in the registry and pulls what it
-            can: industry, size, address, registered directors and authorized signers. By the time they reach the
+            rest of the eligibility questions, the backend looks the business up in the registry and pulls whatever
+            the registry has: industry, size, address, registered directors and authorized signers. By the time they reach the
             application, those fields are already filled in. They review what&apos;s there and fill the few gaps,
             which are marked.
           </p>
           <p>
             This is what cut the time to apply by more than half, from 23 minutes to 9 in our testing. If a business
-            isn&apos;t on the registry, for example because it&apos;s brand new, the flow falls back to a manual form.
+            isn&apos;t on the registry yet, for example a brand-new one, the flow falls back to a manual form.
           </p>
         </Prose>
         <Annotated
@@ -318,16 +318,16 @@ function Body() {
         />
       </Section>
 
-      <Section id="contacts" title="Drawing ownership instead of describing it">
+      <Section id="contacts" title="Drawing ownership as a tree">
                 <Prose>
           <p>
             The contacts step was the hardest part to understand, because who counts as a key contact depends on the
             kind of business. Under Canadian rules there has to be at least one authorized signer submitting the
-            application. A corporation must list its directors, a trust has trustees and beneficiaries, and a sole
+            application. A corporation must list directors, a trust has trustees and beneficiaries, and a sole
             proprietorship has a single proprietor. That&apos;s hard to picture from a paragraph of instructions.
           </p>
           <p>
-            So the new page draws it. Your business sits at the top, people and related businesses branch off it, and
+            So the new page draws the structure. Your business sits at the top, people and related businesses branch off below, and
             directors found in the registry are already waiting to be added. The old flow kept people and related
             businesses on separate pages, which also meant there was no way to record a parent company that is itself
             an owner. Now a company can be an owner too.
@@ -351,9 +351,9 @@ function Body() {
       <Section id="guardrails" title="Catching mistakes while people type">
                 <Prose>
           <p>
-            The CRA business number is checked as it&apos;s entered (nine digits and a valid checksum), birth dates
+            The CRA business number is checked as you type (nine digits and a valid checksum), birth dates
             have to make the person at least 18, and ownership shares are added up as you go. Documents are screened
-            too: the page tells you exactly what to upload, and nothing at all if your answers already cover it.
+            too: the page tells you exactly what to upload, and nothing at all if your answers already cover what&apos;s needed.
           </p>
         </Prose>
         <Gallery>
@@ -369,7 +369,7 @@ function Body() {
             applications could never be approved. Most of the fintechs I looked at also leave the review period blank.
           </p>
           <p>
-            We designed it assuming every applicant is a good fit and will be approved. After submitting, they land in
+            We designed this stage assuming every applicant is a good fit and will be approved. After submitting, they land in
             a waiting room that shows where the application is and what they can do in the meantime: the required
             steps, plus things like applying for a credit line or scheduling a first deposit to link their bank
             account. That way, the moment they&apos;re approved, they can go straight into the dashboard and start
@@ -387,17 +387,17 @@ function Body() {
         </Gallery>
       </Section>
 
-      <Section id="testing" title="Fifteen people trying to break it">
+      <Section id="testing" title="Fifteen people trying to break the prototype">
         <Prose>
           <p>The design was tested in three ways:</p>
           <ul>
             <li>I sat with people from the growth and risk teams as they went through the new flow for the first time.</li>
-            <li>We ran a make-and-break session where around 15 people across the company tried to break the prototype or find flaws in it.</li>
-            <li>Select clients tried it, alongside internal stakeholders. That&apos;s where the 23-to-9-minute number comes from.</li>
+            <li>We ran a make-and-break session where around 15 people across the company tried to break the prototype or find flaws.</li>
+            <li>Select clients tried the flow, alongside internal stakeholders. That&apos;s where the 23-to-9-minute number comes from.</li>
           </ul>
           <p>
-            The make-and-break session surfaced a lot of friction I hadn&apos;t accounted for, and the final design
-            is better for it. I wrote everything up in a synthesis doc and worked through it in the next versions.
+            The make-and-break session surfaced a lot of friction I hadn&apos;t accounted for, and fixing that friction
+            made the final design better. I wrote everything up in a synthesis doc and worked through the findings in the next versions.
           </p>
         </Prose>
       </Section>
@@ -413,9 +413,9 @@ function Body() {
           <p>
             The prototype became the source of truth for both the interface and the flow in every meeting about the
             project, including one with the CEO and the head of engineering about fitting the flow to policy and
-            regulation. Over 14 versions it went from a single screen to the whole connected flow. When a page was
-            about 80% there, I brought it into Figma with the Figma MCP and finished the details by hand before
-            handing it to engineering with annotations.
+            regulation. Over 14 versions the prototype grew from a single screen to the whole connected flow. When a page was
+            about 80% there, I brought the page into Figma with the Figma MCP and finished the details by hand before
+            handing off to engineering with annotations.
           </p>
         </Prose>
         <Compare
@@ -442,13 +442,13 @@ function Body() {
       <Section id="reflection" title="What I&apos;d carry into the next one">
         <Prose>
           <p>
-            <strong>Most of the friction wasn&apos;t the compliance questions themselves.</strong> Loop has to collect
-            what it collects. What I could change was the order, the feedback, the branching and what happens after
+            <strong>Most of the friction came from the flow around the compliance questions.</strong> Loop has to collect
+            that information either way. What I could change was the order, the feedback, the branching and what happens after
             you hit submit.
           </p>
           <p>
-            <strong>Design the wait, not just the form.</strong> A multi-day review is part of the product, and
-            leaving it blank is where people were getting lost.
+            <strong>Design the wait as well as the form.</strong> A multi-day review is part of the product, and
+            a blank review period is where people were getting lost.
           </p>
           <p>
             <strong>Leave a trail.</strong> Next time I&apos;d document every change and every new decision as I go.

@@ -23,7 +23,7 @@ const finished = (
 
 const sections = [
   { id: "overview", title: "Overview" },
-  { id: "before", title: "Where it started" },
+  { id: "before", title: "Starting point" },
   { id: "listening", title: "Listening" },
   { id: "distribution", title: "The bet" },
   { id: "evergreen", title: "Evergreen" },
@@ -47,9 +47,9 @@ function Body() {
           </p>
           <p>
             Canadian business banking is dominated by the big five banks, so for a young fintech, looking trustworthy
-            and consistent matters a lot. The inconsistency in Loop&apos;s UI was holding it back. What Loop did have
+            and consistent matters a lot. The inconsistency in Loop&apos;s UI was holding the company back. What Loop did have
             was a lean team that was open to trying new tools, so I decided the most useful thing I could build
-            wasn&apos;t more screens. It was a system of design tools that the whole company could use without me.
+            was a system of design tools that the whole company could use without me.
           </p>
           <p>
             Over two months I built Loop&apos;s first design system, led a visual refresh called Evergreen, and built
@@ -76,7 +76,7 @@ function Body() {
         />
       </Section>
 
-      <Section id="before" title="A palette that had drifted away from its own brand">
+      <Section id="before" title="A palette that had drifted away from Loop's brand">
         <Prose>
           <p>
             The closest thing to a standard was a Figma frame of hex codes. There were no variables, no aliases and
@@ -133,13 +133,13 @@ function Body() {
           chose="Agent-first, served through an MCP"
           options={[
             { name: "A Figma library, then training", note: "The people who needed design output weren't Figma users. Giving everyone a seat would only add friction." },
-            { name: "Engineering owns it in code", note: "Leaves non-designers out, makes visual drift harder to see, and lets AI quietly invent near-copies of tokens." },
+            { name: "Engineering owns the system in code", note: "Leaves non-designers out, makes visual drift harder to see, and lets AI quietly invent near-copies of tokens." },
             { name: "Agent-first, served through an MCP", note: "Figma stays the design truth, Storybook the engineering truth, and skills serve everyone else inside the tools they already use." },
           ]}
         />
         <Prose>
           <p>
-            Agents would read the Figma library through the Figma MCP, check it against the codebase, and build
+            Agents would read the Figma library through the Figma MCP, check the library against the codebase, and build
             prototypes and components. The same MCP could catch drift, flag confusing token choices, run friction
             reviews and draft pull requests.
           </p>
@@ -157,7 +157,7 @@ function Body() {
           </p>
           <p>
             Dark mode moved from pure black to a deep navy (#070E1A), which is softer on the eyes and lets the green
-            and the status colours sit on it without glowing.
+            and the status colours sit on the navy without glowing.
           </p>
         </Prose>
         <Compare before={img("cards-light-old.jpg")} after={img("cards-light-new.jpg")} ratio="2000 / 932" caption="Before: the old product. After: my Evergreen refresh." />
@@ -169,13 +169,13 @@ function Body() {
       <Section id="type" title="A typeface that's clean enough for finance, with some personality">
         <Prose>
           <p>
-            Loop&apos;s brand face, Articulat CF, couldn&apos;t be used in the product, since we had no licence to
-            use it there. That left Inter, which production had defaulted to. Inter is extremely accessible, but
-            it&apos;s also everywhere, and it made Loop look like every other app.
+            Loop&apos;s brand face, Articulat CF, couldn&apos;t be used in the product, since we had no licence for
+            product use. That left Inter, which production had defaulted to. Inter is extremely accessible but also
+            everywhere, and the font made Loop look like every other app.
           </p>
           <p>
-            I chose DM Sans. It&apos;s clean enough for a fintech, with a slightly grotesque, modern feel in places
-            that gives Loop a bit of character. It&apos;s open source, so it works in Figma, in code and in every
+            I chose DM Sans, which is clean enough for a fintech, with a slightly grotesque, modern feel in places
+            that gives Loop a bit of character. DM Sans is open source, so the font works in Figma, in code and in every
             tool the agents use.
           </p>
         </Prose>
@@ -207,7 +207,7 @@ function Body() {
           ]}
         />
         <Table
-          head={["Layer", "Count", "What it holds"]}
+          head={["Layer", "Count", "What each layer holds"]}
           rows={[
             ["Colour primitives", 74, "Brand, grey and status ramps"],
             ["Semantic colour tokens", 173, "Text, background, border and component roles, each with a light and dark value"],
@@ -235,16 +235,16 @@ function Body() {
         <Prose>
           <p>
             The MCP started while I was redesigning Loop&apos;s onboarding. I pasted a few production hex codes into
-            Claude Code and asked for a screening page. It came back looking like generic fintech: pill buttons
-            instead of Loop&apos;s radius, a generic sans-serif instead of DM Sans, and greens that were close but not
-            real tokens.
+            Claude Code and asked for a screening page. The page came back looking like generic fintech: pill buttons
+            instead of Loop&apos;s radius, a generic sans-serif instead of DM Sans, and greens that came close to
+            Loop&apos;s tokens without using them.
           </p>
           <p>
-            I had never built an agent or written a skill. In a sandbox, I set up a loop and ran it until it held.
+            I had never built an agent or written a skill. In a sandbox, I set up a loop and kept running the loop until the results held.
           </p>
         </Prose>
         <LoopSteps
-          steps={["Write a screen spec", "Generate code", "Compile it", "Test the output", "Correct and repeat"]}
+          steps={["Write a screen spec", "Generate code", "Compile the code", "Test the output", "Correct and repeat"]}
           failures={[
             { title: "False success", note: "One run reported success after writing an empty file, because the script swallowed a malformed response." },
             { title: "Wrong pass", note: "Another passed only because the agent had quietly fallen back to plain HTML instead of Loop components." },
@@ -252,10 +252,10 @@ function Body() {
         />
         <Prose>
           <p>
-            Both failures changed how I verified things: a green check meant nothing until I knew what had actually
-            passed. I connected the agent to Loop&apos;s Storybook manifest of 114 real components and the
-            repository&apos;s rules (semantic tokens only, real imports, no invented components), so generated screens
-            had to compile against the actual codebase. Once that worked end to end, I turned it into the first skill.
+            Both failures changed how I verified things: a green check meant nothing until I knew what had
+            passed. I connected the agent to Loop&apos;s Storybook manifest of 114 components and the
+            repository&apos;s rules (semantic tokens only, no made-up imports, no invented components), so generated screens
+            had to compile against Loop&apos;s codebase. Once that worked end to end, I turned the loop into the first skill.
           </p>
         </Prose>
       </Section>
@@ -263,7 +263,7 @@ function Body() {
       <Section id="skills" title="Fifteen narrow skills, each with one job">
         <Prose>
           <p>
-            Narrow skills hallucinate less, are easier to test, and each one maps to a real kind of request at Loop.
+            Narrow skills hallucinate less, are easier to test, and each one maps to a kind of request that comes up at Loop.
             None of them publishes to production. Skills that make product UI are checked against the code; skills
             that make content are checked by a person.
           </p>
@@ -272,7 +272,7 @@ function Body() {
           head={["Skill", "Use for", "Checked by"]}
           rows={[
             ["loop-design-system", "The reference every other skill builds on: colour, type, layout, radius, token rules", "Reference, not output"],
-            ["generate-loop-ui", "Product screens and components using real components", "Type check and render"],
+            ["generate-loop-ui", "Product screens and components using Loop's components", "Type check and render"],
             ["prototype-loop-ui", "Throwaway product prototypes in a sandbox", "Type check and render"],
             ["spec-loop-feature", "Turns a one-line idea into a build spec, then stops for review", "Person"],
             ["rebrand-to-loop", "Re-skins a vibe-coded page into Loop's system", "Person"],
@@ -292,7 +292,7 @@ function Body() {
         <Subhead>prototype-loop-ui, for engineers and PMs</Subhead>
         <Prose>
           <p>
-            Engineers and PMs use real-component prototypes as a visual target for new work, like these savings
+            Engineers and PMs use prototypes built from Loop&apos;s components as a visual target for new work, like these savings
             account pages. They&apos;re starting points, not production code.
           </p>
         </Prose>
@@ -328,7 +328,7 @@ function Body() {
         <Prose>
           <p>
             Share a prototype, a staging link or a set of screenshots, and the skill walks the flow in character as
-            Loop&apos;s target customer and reports where it gets stuck. It gives people without a designer nearby a
+            Loop&apos;s target customer and reports where the flow gets stuck. The review gives people without a designer nearby a
             first round of UX feedback.
           </p>
         </Prose>
@@ -336,11 +336,11 @@ function Body() {
         <Quote>
           AI-generated design is allowed when we need to sketch a generic prototype quickly, or when a front-end
           feature needs to ship for testing and a joint engineering and design effort isn&apos;t timely. Anything
-          backend, or anything touching real user data, stays human and is audited by the risk team.
+          backend, or anything touching user data, stays human and is audited by the risk team.
         </Quote>
         <Prose>
           <p>
-            I wrote that rule early. Without it, the MCP would have become the fastest way to ship subtly wrong things
+            I wrote that rule early. Without that rule, the MCP would have become the fastest way to ship subtly wrong things
             at a regulated fintech.
           </p>
         </Prose>
@@ -349,7 +349,7 @@ function Body() {
       <Section id="rollout" title="Meeting people in the tools they already use">
         <Prose>
           <p>
-            I deployed the MCP to Loop&apos;s GitHub and Vercel, and people connected to it from Claude Code with one
+            I deployed the MCP to Loop&apos;s GitHub and Vercel, and people connected to the MCP from Claude Code with one
             command. Engineers were already comfortable in a terminal. For customer success, growth, sales and
             recruiting, I ran live demos, helped people set up their terminals, and taught some prompting basics.
           </p>
@@ -363,17 +363,17 @@ function Body() {
             <li>The engineering lead used the deck skill for pager-duty workshops.</li>
             <li>Senior developers used the prototype skill for new product flows, like the credit application page.</li>
             <li>After the new email templates went live, the CEO shared that customers were reading them and sending more feedback.</li>
-            <li>Since I left, people have kept using it, including for LinkedIn posts.</li>
+            <li>Since I left, people have kept using the MCP, including for LinkedIn posts.</li>
           </ul>
           <p>
-            55 people have access, and around 20 to 30 use it regularly across teams. Work that used to take the
+            55 people have access, and around 20 to 30 use the skills regularly across teams. Work that used to take the
             engineering team five days to design, like a new feature or a UX overhaul, now takes one. The onboarding
             redesign was built on the system too, and ships in Q4.
           </p>
           <p>
             The MCP also turned into a diagnostic for the system itself. Missing components, missing typography and
             layout primitives, and tokens that defaulted to black all showed up the moment a skill tried to use the
-            real system and failed.
+            system and failed.
           </p>
         </Prose>
       </Section>
@@ -381,20 +381,20 @@ function Body() {
       <Section id="reflection" title="What I'd carry into the next one">
         <Prose>
           <p>
-            <strong>As the only designer, build things that multiply.</strong> The leverage wasn&apos;t in shipping more
-            screens. It was in building something that lets a company do design without waiting on me.
+            <strong>As the only designer, build things that multiply.</strong> The leverage came from
+            building something that lets a company do design without waiting on me.
           </p>
           <p>
             <strong>Start with three skills, not fifteen.</strong> I&apos;d ship prototypes, email and decks first,
-            measure real use, then expand. Access isn&apos;t the same as adoption.
+            measure use, then expand. Access isn&apos;t the same as adoption.
           </p>
           <p>
             <strong>Automate the boring checks.</strong> I tested 200+ emails by hand across Gmail, Outlook, Apple
             Mail and iOS. A tool like Litmus would have saved days. And a live connection to Storybook, instead of an
-            exported manifest, would keep every skill in sync on its own.
+            exported manifest, would keep every skill in sync automatically.
           </p>
           <p>
-            <strong>The hard part is defining good.</strong> Which components are real, which tokens are current,
+            <strong>The hard part is defining good.</strong> Which components exist, which tokens are current,
             which colours are off limits, and what the system must never invent. Distribution without taste is just
             more noise, faster.
           </p>
@@ -445,7 +445,7 @@ export const designMcp: CaseStudy = {
     cover: img("cover-fit.jpg?v=3"),
     coverFit: "contain",
     coverBg: "#a9d3bf",
-    concept: "A design system only helps the people who can reach it, so I built the layer that lets the whole company use it from the tools they already work in.",
+    concept: "A design system only helps the people who can reach the system, so I built the layer that brings Loop's system into the tools the whole company already works in.",
     role: ["Product Designer", "Design Systems"],
     duration: ["2 months", "Summer 2026"],
     scope: ["Design system", "Design MCP", "Token refresh"],

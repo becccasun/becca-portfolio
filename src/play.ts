@@ -19,7 +19,7 @@ export type PlayItem = {
 // Descriptions are drafts for Rebecca to rewrite.
 // Left to right: notes, then crafts, then the widest column, digital.
 export const playColumns: { id: PlayColumnId; title: string; description: string }[] = [
-  { id: "notes", title: "Message Board", description: "What you're thinking about, or just hi. I read each one before it goes up." },
+  { id: "notes", title: "Message Board", description: "What you're thinking about, or just hi. I read every note before posting." },
   { id: "art", title: "Arts and Crafts", description: "Paint, pencil and charcoal. Made by hand, mostly for myself." },
   { id: "digital", title: "Digital Explorations", description: "Journals, posters, code, motion and the web: things I made along the way." },
 ];

@@ -32,14 +32,14 @@ function Body() {
         <Prose>
           <p>
             The Family Archive is an online shop for archival kits, storage, scanning, digitizing and family-history
-            books. It&apos;s made for people who just inherited boxes of old photos, letters and tapes, so they know
+            books. The shop is made for people who just inherited boxes of old photos, letters and tapes, so they know
             where to start and feel okay sending in things they can&apos;t replace.
           </p>
           <p>
             This was my midterm for SI 407 at the University of Michigan, a one week sprint I did on my own. I designed
             a responsive site at 393px and 1512px (home, catalogue, product page, cart, checkout and a 404), the design
-            system behind it, and a deck explaining my choices. Then I built it in HTML, CSS and JS so it can be
-            clicked through for real.
+            system for those pages, and a deck explaining my choices. Then I built the site in HTML, CSS and JS so people can
+            click through a working version.
           </p>
         </Prose>
         <Figure src={img("s-home.jpg")} alt="The finished Family Archive home page" wide />
@@ -53,7 +53,7 @@ function Body() {
         />
       </Section>
 
-      <Section id="brief" title="The prompt was random, the people behind it weren't">
+      <Section id="brief" title="The prompt was random, the people behind the brief weren't">
         <Prose>
           <p>
             Everyone in the class drew a business and a visual direction at random. I got The Family Archive, paired
@@ -62,7 +62,7 @@ function Body() {
           </p>
           <p>
             I pictured the shopper as someone around 35 to 60 who just inherited a pile of family photos, letters and
-            tapes, often after a parent downsizes. They care a lot about it but they aren&apos;t archivists. Two things
+            tapes, often after a parent downsizes. They care a lot about what they inherited but they aren&apos;t archivists. Two things
             stop them: they don&apos;t know what to buy first, and they&apos;re scared to mail originals that only exist
             once.
           </p>
@@ -103,7 +103,7 @@ function Body() {
               bg: "#3f3a33",
               note: {
                 title: "Warm photography does the selling",
-                points: ["The product photos feel like a real home, not a studio", "Few options, so I gave kits just three sizes"],
+                points: ["The product photos feel like they were taken in someone's home", "Few options, so I gave kits just three sizes"],
               },
             },
             {
@@ -113,7 +113,7 @@ function Body() {
               bg: "#f4f4f0",
               note: {
                 title: "Bold borders can still feel friendly",
-                points: ["Flat color and thick outlines feel fun, not cold", "Bordered cards in a simple grid are easy to scan"],
+                points: ["Flat color and thick outlines feel fun and friendly", "Bordered cards in a simple grid are easy to scan"],
               },
             },
           ]}
@@ -124,12 +124,12 @@ function Body() {
         <Prose>
           <p>
             I didn&apos;t start from scratch. I started from the template I made for our earlier bi-weekly assignments,
-            which was blue and pale green and a bit neubrutalist. Because every color, size and spacing value in it was
+            which was blue and pale green and a bit neubrutalist. Because every color, size and spacing value in that template was
             already a variable, I could swap the theme in one place and the whole site followed.
           </p>
           <p>
             The new palette is ink #121212 on paper #F6F3EC, with five colors total: Ink, Paper, Archive Tan, Graphite,
-            and Stamp Red, which only shows up for errors and sold out items. It also fixed a real problem. The old
+            and Stamp Red, which only shows up for errors and sold out items. The new palette also fixed a problem with the old one. The old
             primary button was white on light blue at about 2.6:1, which fails contrast. Paper on ink is about 17:1.
           </p>
         </Prose>
@@ -154,8 +154,8 @@ function Body() {
         <Prose>
           <p>
             To lean into the archive idea, I first put catalog numbers like FA-K01 on every product, index numbers on
-            every section, little eyebrow labels and &ldquo;Fig.&rdquo; captions under photos. When I looked at it as a
-            shopper would, none of that meant anything. It was decoration that made people read more. So I took it all
+            every section, little eyebrow labels and &ldquo;Fig.&rdquo; captions under photos. When I looked at the pages as a
+            shopper would, none of that meant anything. The labels were decoration that made people read more. So I took all of that
             out and kept the archive feeling through the tone of the copy, the black and white photos and folder tab
             categories.
           </p>
@@ -166,8 +166,8 @@ function Body() {
         <Prose>
           <p>
             My first nav had all five categories in the top bar: Kits, Scanning, Storage, Digitizing and Family Books.
-            It felt like five separate stores, and there was no clear way back home. I changed it to Home, Catalogue and
-            How it works, plus Saved and Cart. Catalogue opens a menu that splits things the way people actually think
+            That nav felt like five separate stores, and there was no clear way back home. I changed the nav to Home, Catalogue and
+            How it works, plus Saved and Cart. Catalogue opens a menu that splits things the way people think
             about them: Products you buy (Kits, Storage) and Services where you send things in (Scanning, Digitizing,
             Family Books).
           </p>
@@ -179,9 +179,9 @@ function Body() {
         <Prose>
           <p>
             Product cards got three actions: Add to cart, Save, and Quick view so you can pick a size without leaving
-            the catalogue. Early on, adding to cart only changed a tiny line of text, and it was easy to miss. Now a toast
+            the catalogue. Early on, adding to cart only changed a tiny line of text, which was easy to miss. Now a toast
             slides in with the item and a View cart button, and the cart count bumps. Saved items show up in the cart
-            under Saved for later, so it&apos;s easy to come back to them.
+            under Saved for later, so coming back to them is easy.
           </p>
           <p>
             Checkout is one page with numbered sections instead of several steps, and errors show up inline next to the
@@ -232,7 +232,7 @@ function Body() {
         <ScaledEmbed src={PROTOTYPE} title="The Family Archive prototype" poster={img("s-home.jpg")} width={1512} height={945} />
       </Section>
 
-      <Section id="reflection" title="The theme should help the shopper, not just look the part">
+      <Section id="reflection" title="The theme should help the shopper first and look the part second">
         <Prose>
           <p>
             <strong>Variables paid off right away.</strong> Setting up my template with tokens for the bi-weeklies meant
@@ -243,8 +243,8 @@ function Body() {
             they made shoppers do more work. The archive feeling held up fine without them.
           </p>
           <p>
-            <strong>Next time I&apos;d test with real people.</strong> I reviewed this as a shopper myself. I&apos;d like
-            to sit with someone who actually just inherited a box of photos and watch where they hesitate.
+            <strong>Next time I&apos;d test with other people.</strong> I reviewed this as a shopper myself. I&apos;d like
+            to sit with someone who just inherited a box of photos and watch where they hesitate.
           </p>
         </Prose>
       </Section>

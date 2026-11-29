@@ -46,7 +46,7 @@ export default function AboutPage() {
           </p>
           <p>
             In a past life, I was an aspiring architect. Moving between design methodologies has shaped how I think and
-            make, and it taught me to treat reflection as part of the process. My ideas form through rapid iteration,
+            make, and taught me to treat reflection as part of the process. My ideas form through rapid iteration,
             each built on the last, and always centered on the people I&apos;m designing for.
           </p>
           <p>
