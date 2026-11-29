@@ -1,6 +1,6 @@
 import { Section, Subhead, Prose, Table, Annotated, Stats, Decision, Figure, Quote } from "@/components/case/blocks";
 import RainbowGrid from "@/components/case/RainbowGrid";
-import type { CaseStudy } from "./types";
+import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
 const img = (f: string) => withBase(`/work/feature-discovery/${f}`);
@@ -66,7 +66,7 @@ function Body() {
             design recommendations backed by coded data.
           </p>
         </Prose>
-        <Figure src={img("console-running.jpg")} alt="Embedder in VS Code: the chat on the left and the Embedder Console streaming serial output" wide />
+        <Figure src={img("console-running.jpg")} alt="Embedder in VS Code: the chat on the left and the Embedder Console streaming serial output" caption="Embedder's product at the time of the study. Not my design." wide />
         <Stats
           items={[
             { value: "23", label: "Hour-long usability interviews" },
@@ -244,6 +244,7 @@ function Body() {
         />
         <Annotated
           src={img("console-empty.jpg")}
+          caption="Embedder's product at the time of the study. Not my design."
           alt="Embedder in VS Code right after setup, with an empty console and chat"
           marks={[
             { x: 58.3, y: 54.6, note: "The Embedder Console sits beside the terminal with no explanation, so people read it as the place to chat." },
@@ -314,6 +315,35 @@ function Body() {
   );
 }
 
+const rundown: Rundown = {
+  beats: [
+    {
+      text: "Embedder is a YC startup building an AI coding agent for firmware engineers. I narrowed a broad research brief to the first five minutes: installing Embedder and getting a first useful answer.",
+      visual: <Figure src={img("console-running.jpg")} alt="Embedder in VS Code: the chat on the left and the Embedder Console streaming serial output" caption="Embedder's product at the time of the study. Not my design." wide />,
+    },
+    {
+      text: "I led a six-person team through 23 hour-long usability interviews, a heuristic evaluation and a competitor analysis. Only 30% of participants got Embedder running on the first try, and 73% misread what the console was for.",
+      visual: (
+        <>
+          <Stats
+            items={[
+              { value: "23", label: "Hour-long usability interviews" },
+              { value: "30%", label: "Ran Embedder on the first try" },
+              { value: "73%", label: "Misread the console's purpose" },
+              { value: "7", label: "Design recommendations" },
+            ]}
+          />
+          <RainbowGrid people={people} groups={rainbow} />
+        </>
+      ),
+    },
+    {
+      text: "We handed over seven recommendations backed by coded data. Embedder has since replaced the browser redirects in setup with verification codes and renamed the console.",
+      visual: <Figure src={img("console-empty.jpg")} alt="Embedder in VS Code right after setup, with an empty console and chat" caption="Embedder's product at the time of the study. Not my design." wide />,
+    },
+  ],
+};
+
 export const featureDiscovery: CaseStudy = {
   meta: {
     slug: "feature-discovery",
@@ -329,4 +359,5 @@ export const featureDiscovery: CaseStudy = {
     sections,
   },
   Body,
+  rundown,
 };

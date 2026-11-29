@@ -31,11 +31,12 @@
 }
 
 /* Screen stepper */
-.stepper { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-24); align-items: start; }
-.stepList { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+/* steps run as a row of tabs above the screen, so the screen gets the full column width */
+.stepper { display: flex; flex-direction: column; gap: var(--space-12); }
+.stepList { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .stepList button {
-  width: 100%; display: flex; align-items: center; gap: var(--space-10); text-align: left;
-  padding: var(--space-8) var(--space-10); border-radius: var(--radius-8); font-size: var(--fs-14); line-height: 18px; color: var(--muted);
+  display: flex; align-items: center; gap: var(--space-8); white-space: nowrap;
+  padding: var(--space-6) var(--space-10) var(--space-6) var(--space-6); border-radius: var(--radius-8); font-size: var(--fs-14); line-height: 18px; color: var(--muted);
   transition: background var(--dur-fast), color var(--dur-fast);
 }
 .stepList button:hover { color: var(--ink); }
@@ -111,9 +112,7 @@
 .optNote { font-size: var(--fs-14); line-height: var(--lh-14); color: var(--soft); }
 
 @media (max-width: 720px) {
-  .stepper { grid-template-columns: 1fr; }
-  .stepList { flex-direction: row; overflow-x: auto; }
-  .stepList button { white-space: nowrap; }
+  .stepList { flex-wrap: nowrap; overflow-x: auto; }
   .funnelRow { grid-template-columns: 1fr 48px; }
   .funnelLabel { grid-column: 1 / -1; }
 }

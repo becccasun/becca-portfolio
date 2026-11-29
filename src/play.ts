@@ -27,12 +27,13 @@ export const playColumns: { id: PlayColumnId; title: string; description: string
 // Dates marked "guess" still need checking.
 export const playItems: PlayItem[] = [
   // Digital Explorations
+  { column: "digital", date: "Nov 2026", src: "/play/notebooks.mp4", poster: "/play/notebooks-poster.jpg", w: 960, h: 598, type: "video", title: "Internet Archive", note: "Work in progress. A digital library of my notebooks and publications, as books you can flip through." },
   { column: "digital", date: "2024", src: "/play/books/map-of-the-mind/001.webp", w: 1280, h: 909, title: "Map of the Mind", note: "Editorial Design Journal No. 1, made in InDesign in 2024", book: { slug: "map-of-the-mind", pages: 106 } },
   { column: "digital", date: "2025", src: "/play/books/agree-to-disagree/001.webp", w: 1280, h: 909, title: "Agree to Disagree", note: "Editorial Design Journal No. 2, made in InDesign in 2025", book: { slug: "agree-to-disagree", pages: 98 } },
   { column: "digital", date: "2026", src: "/play/kaleidoscope.jpg?v=2", w: 1600, h: 1135, title: "Kaleidoscope Glyph", note: "Personal project, react native" },
   { column: "digital", date: "Oct 2026", src: "/play/rivet-recap.mp4", poster: "/play/rivet-recap-poster.jpg", w: 960, h: 592, type: "video", title: "Rivet", note: "Rivet at SOON Hackathon. First place overall: prompt to hardware design in seconds." },
   { column: "digital", date: "2026", src: "/play/touchdesigner.mp4", poster: "/play/touchdesigner-poster.jpg", w: 960, h: 624, type: "video", title: "Hand tracking", note: "TouchDesigner + MediaPipe" },
-  { column: "digital", date: "Sep 2025", src: "/play/mobilens.jpg", w: 1252, h: 1054, title: "MobiLens", note: "MobiLens at MHacks. 2x winner: AR glasses for accessible navigation." },
+  { column: "digital", date: "Nov 2026", src: "/play/sidequest.mp4", poster: "/play/sidequest-poster.jpg", w: 928, h: 1004, type: "video", title: "Sidequest for SVSD" },
   { column: "digital", date: "2024", src: "/play/old-portfolio.jpg", w: 1200, h: 627, title: "An earlier portfolio", note: "Web design" }, // guess
 
   // Arts and Crafts: stretched canvases, newest first. Sizes are estimates until Rebecca measures them.

@@ -1,6 +1,6 @@
-import { Section, Subhead, Prose, Stats, Decision, Figure } from "@/components/case/blocks";
+import { Section, Subhead, Prose, Stats, Decision, Figure, Gallery } from "@/components/case/blocks";
 import Slideshow from "@/components/case/Slideshow";
-import type { CaseStudy } from "./types";
+import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
 const img = (f: string) => withBase(`/work/agentmail/${f}`);
@@ -234,6 +234,36 @@ function Body() {
   );
 }
 
+const rundown: Rundown = {
+  beats: [
+    {
+      text: "AgentMail is a YC startup that gives AI agents their own email inboxes. An API is hard to show on a landing page, so the company asked our student consulting team for an interactive demo.",
+      visual: <Figure src={img("demo.gif")} alt="The AgentMail demo switching between the User, System and Client views" wide />,
+    },
+    {
+      text: "I designed the screens in a two-week sprint. One toggle shows the same moment from three views: the salesperson, the system and the lead. A Gmail-style inbox keeps the agent familiar to people new to AI.",
+      visual: (
+        <Gallery>
+          <Figure src={img("view-system.jpg")} alt="The System view: AgentMail at work" />
+          <Figure src={img("view-client.jpg")} alt="The Client view: the lead receiving the email" />
+        </Gallery>
+      ),
+    },
+    {
+      text: "Engineers built the demo close to my Figma screens, and the demo ran on AgentMail's marketing site until a later site refresh.",
+      visual: (
+        <Stats
+          items={[
+            { value: "2 weeks", label: "Design sprint before the midpoint" },
+            { value: "3", label: "Views in one demo" },
+            { value: "7", label: "People on the team" },
+          ]}
+        />
+      ),
+    },
+  ],
+};
+
 export const agentmail: CaseStudy = {
   meta: {
     slug: "agentmail",
@@ -249,4 +279,5 @@ export const agentmail: CaseStudy = {
     sections,
   },
   Body,
+  rundown,
 };

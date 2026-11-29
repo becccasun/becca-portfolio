@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Toc from "@/components/case/Toc";
+import CaseViews from "@/components/case/CaseViews";
+import Rundown from "@/components/case/Rundown";
 import { caseStudies, unlistedCases, getCase, isUnlisted } from "@/case-studies";
 import s from "@/components/case/case.module.css";
 
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const study = getCase((await params).slug);
   if (!study) notFound();
-  const { meta, Body } = study;
+  const { meta, Body, rundown } = study;
   const facts = [
     { label: "Role", values: meta.role },
     { label: "Duration", values: meta.duration },
@@ -38,34 +40,35 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {meta.cover ? <img src={meta.cover} alt="" style={meta.coverFit ? { objectFit: meta.coverFit } : undefined} /> : "Cover image"}
         </div>
 
-        <div className={s.layout}>
-          <Toc sections={meta.sections} />
-          <div className={s.body}>
-            <header className={s.head}>
-              <h1 className={s.title}>{meta.title}</h1>
-              {meta.concept && (
-                <div className={s.concept}>
-                  <p className={s.eyebrow}>Central idea</p>
-                  <p>{meta.concept}</p>
+        <CaseViews
+          toc={<Toc sections={meta.sections} bare={!!rundown} />}
+          head={
+          <header className={s.head}>
+            <h1 className={s.title}>{meta.title}</h1>
+            {meta.concept && (
+              <div className={s.concept}>
+                <p className={s.eyebrow}>Central idea</p>
+                <p>{meta.concept}</p>
+              </div>
+            )}
+            <dl className={s.facts}>
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt className={s.eyebrow}>{f.label}</dt>
+                  {f.values.map((v) => <dd key={v}>{v}</dd>)}
                 </div>
-              )}
-              <dl className={s.facts}>
-                {facts.map((f) => (
-                  <div key={f.label}>
-                    <dt className={s.eyebrow}>{f.label}</dt>
-                    {f.values.map((v) => <dd key={v}>{v}</dd>)}
-                  </div>
-                ))}
-              </dl>
-              {meta.link && (
-                <a href={meta.link.href} target="_blank" rel="noreferrer" className={s.linkOut}>
-                  {meta.link.label} <span aria-hidden>↗</span>
-                </a>
-              )}
-            </header>
-            <Body />
-          </div>
-        </div>
+              ))}
+            </dl>
+            {meta.link && (
+              <a href={meta.link.href} target="_blank" rel="noreferrer" className={s.linkOut}>
+                {meta.link.label} <span aria-hidden>↗</span>
+              </a>
+            )}
+          </header>
+          }
+          full={<Body />}
+          tldr={rundown ? <Rundown rundown={rundown} /> : undefined}
+        />
       </article>
     </>
   );

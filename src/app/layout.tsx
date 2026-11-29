@@ -13,10 +13,33 @@ const sans = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 // Search results and link previews (Slack, Discord, iMessage, LinkedIn, X): the share
 // card is opengraph-image.jpg / twitter-image.jpg in this folder; metadataBase makes
 // their URLs absolute. PERSON below is the structured data search engines read.
+const KEYWORDS = [
+  "Rebecca Sun",
+  "Rebecca Sun designer",
+  "product designer",
+  "UX designer",
+  "UI designer",
+  "design engineer",
+  "full-stack designer",
+  "University of Michigan",
+  "UMich School of Information",
+  "UX research",
+  "interaction design",
+  "design systems",
+  "prototyping",
+  "fintech design",
+  "AI product design",
+  "Figma",
+  "portfolio",
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rebeccasun.me"),
   title: "Rebecca Sun, UX Design at University of Michigan",
   description: "Rebecca Sun is a full-stack designer building artful experiences.",
+  keywords: KEYWORDS,
+  authors: [{ name: "Rebecca Sun", url: "https://www.rebeccasun.me" }],
+  creator: "Rebecca Sun",
   openGraph: {
     type: "website",
     siteName: "Rebecca Sun",
@@ -35,6 +58,7 @@ const PERSON = {
   url: "https://www.rebeccasun.me",
   image: "https://www.rebeccasun.me/opengraph-image.jpg",
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Michigan" },
+  knowsAbout: ["Product design", "UX design", "UX research", "Interaction design", "Design systems", "Prototyping", "Design engineering", "Figma"],
   sameAs: ["https://www.linkedin.com/in/beccasun/", "https://github.com/becccasun", "https://x.com/beqscreatives"],
 };
 

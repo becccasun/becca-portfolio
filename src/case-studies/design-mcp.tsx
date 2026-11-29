@@ -4,10 +4,22 @@ import Slideshow from "@/components/case/Slideshow";
 import TokenLayers from "@/components/case/TokenLayers";
 import FontCompare from "@/components/case/FontCompare";
 import LoopSteps from "@/components/case/LoopSteps";
-import type { CaseStudy } from "./types";
+import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
 const img = (f: string) => withBase(`/work/design-mcp/${f}`);
+
+// The finished work, shown first in both versions so the old palette is never the first thing a reader sees.
+const finished = (
+  <Slideshow
+    ratio="2000 / 932"
+    slides={[
+      { label: "Refreshed product", src: img("cards-light-new.jpg"), ar: 2000 / 932, bg: "rgb(255, 255, 255)" },
+      { label: "Button set", src: img("figma-buttons.jpg"), ar: 2000 / 896, bg: "rgb(255, 255, 255)" },
+      { label: "Built with a skill", src: img("proto-usd-savings.jpg"), ar: 1909 / 867, bg: "rgb(255, 255, 255)" },
+    ]}
+  />
+);
 
 const sections = [
   { id: "overview", title: "Overview" },
@@ -45,6 +57,7 @@ function Body() {
             agents.
           </p>
         </Prose>
+        {finished}
         <Stats
           items={[
             { value: "5 days → 1", label: "To design a feature or UX overhaul" },
@@ -72,9 +85,10 @@ function Body() {
             Tailwind defaults, and Inter was the font across production.
           </p>
         </Prose>
-        <Figure src={img("old-brand-guide.jpg")} alt="Loop's brand guide colour page" />
+        <Figure src={img("old-brand-guide.jpg")} alt="Loop's brand guide colour page" caption="Loop's brand guide from before I joined." />
         <Annotated
           src={img("old-secondary.jpg")}
+          caption="The old palette, before my refresh."
           alt="Old secondary brand colours with lilacs and light blues"
           marks={[
             { x: 8, y: 32, note: "Product UI used a dark lilac and a bright purple for buttons and illustrations." },
@@ -83,6 +97,7 @@ function Body() {
         />
         <Annotated
           src={img("old-untitled-ramp.jpg?v=3")}
+          caption="The old Figma kit, before my system."
           alt="The forked Untitled UI brand ramp with mismatched labels"
           marks={[
             { x: 16, y: 78, note: "The Figma kit was a fork of Untitled UI. The swatches had been recoloured green, but the labels still showed Untitled's purple hex codes." },
@@ -145,9 +160,9 @@ function Body() {
             and the status colours sit on it without glowing.
           </p>
         </Prose>
-        <Compare before={img("cards-light-old.jpg")} after={img("cards-light-new.jpg")} ratio="2000 / 932" />
-        <Compare before={img("cards-dark-old.jpg")} after={img("cards-dark-new.jpg")} ratio="2000 / 940" />
-        <Compare before={img("approvals-dark-old.jpg")} after={img("approvals-dark-new.jpg")} ratio="2000 / 931" />
+        <Compare before={img("cards-light-old.jpg")} after={img("cards-light-new.jpg")} ratio="2000 / 932" caption="Before: the old product. After: my Evergreen refresh." />
+        <Compare before={img("cards-dark-old.jpg")} after={img("cards-dark-new.jpg")} ratio="2000 / 940" caption="Before: the old product. After: my Evergreen refresh." />
+        <Compare before={img("approvals-dark-old.jpg")} after={img("approvals-dark-new.jpg")} ratio="2000 / 931" caption="Before: the old product. After: my Evergreen refresh." />
         <Figure src={img("figma-buttons.jpg")} alt="The Evergreen button set in Figma" wide />
       </Section>
 
@@ -296,9 +311,9 @@ function Body() {
           </p>
         </Prose>
         <Gallery>
-          <Figure src={img("email-old-1.jpg")} alt="An old plan upgrade email" />
-          <Figure src={img("email-old-2.jpg")} alt="An old payment complete email" />
-          <Figure src={img("email-new.jpg")} alt="A rebuilt payment completed email" />
+          <Figure src={img("email-old-1.jpg")} alt="An old plan upgrade email" caption="Old template." />
+          <Figure src={img("email-old-2.jpg")} alt="An old payment complete email" caption="Old template." />
+          <Figure src={img("email-new.jpg")} alt="A rebuilt payment completed email" caption="My rebuilt template." />
         </Gallery>
 
         <Subhead>loop-brand-deck, for growth</Subhead>
@@ -389,6 +404,40 @@ function Body() {
   );
 }
 
+const rundown: Rundown = {
+  lead: finished,
+  beats: [
+    {
+      text: "Loop, a Canadian fintech, had no design system when I joined as the only designer. Screens were built from scratch each time, and the product was drifting away from the brand.",
+      visual: <Figure src={img("old-secondary.jpg")} alt="Loop's old secondary colours: lilacs and light blues that the brand guide never listed" caption="The old palette, before my refresh." wide />,
+    },
+    {
+      text: "I built Loop's first design system, led a visual refresh called Evergreen, and packaged the system as an MCP of 15 design skills, so anyone at the company can produce on-brand work from an AI agent.",
+      visual: (
+        <>
+          <Compare before={img("cards-light-old.jpg")} after={img("cards-light-new.jpg")} ratio="2000 / 932" caption="Before: the old product. After: my Evergreen refresh." />
+          <Figure src={img("proto-usd-savings.jpg")} alt="A USD savings account prototype made with the prototype skill" wide />
+        </>
+      ),
+    },
+    {
+      text: "55 people have access and 20 to 30 use the skills regularly. Designing a feature or UX overhaul went from five days to one.",
+      visual: (
+        <>
+          <Stats
+            items={[
+              { value: "5 days → 1", label: "To design a feature or UX overhaul" },
+              { value: "55", label: "People with access to the MCP" },
+              { value: "20–30", label: "Regular users across teams" },
+              { value: "15", label: "Focused skills" },
+            ]}
+          />
+        </>
+      ),
+    },
+  ],
+};
+
 export const designMcp: CaseStudy = {
   meta: {
     slug: "design-mcp",
@@ -404,4 +453,5 @@ export const designMcp: CaseStudy = {
     sections,
   },
   Body,
+  rundown,
 };

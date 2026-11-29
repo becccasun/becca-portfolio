@@ -2,12 +2,22 @@ import { Section, Subhead, Prose, Table, Annotated, Funnel, Stats, Decision, Gal
 import ScreenStepper from "@/components/case/ScreenStepper";
 import Compare from "@/components/case/Compare";
 import Slideshow from "@/components/case/Slideshow";
-import type { CaseStudy } from "./types";
+import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
 const img = (f: string) => withBase(`/work/loop-onboarding/${f}`);
 const PROTOTYPE = "https://becccasun.github.io/loop-onboarding-demo/";
 const SCREEN = "1383 / 868";
+
+// The finished flow, shown first in both versions so nobody mistakes the old screens for the result.
+const finalFlow = [
+  { label: "Minimum qualifications", src: img("new-start.jpg") },
+  { label: "Registry match", src: img("new-registry-confirm.jpg") },
+  { label: "Prefilled details", src: img("new-business-info.jpg") },
+  { label: "Ownership tree", src: img("new-contacts-tree.jpg") },
+  { label: "Documents", src: img("new-documents.jpg") },
+  { label: "Waiting room", src: img("new-waitroom.jpg") },
+];
 
 const sections = [
   { id: "overview", title: "Overview" },
@@ -48,6 +58,7 @@ function Body() {
             logic of which questions get asked and when.
           </p>
         </Prose>
+        <ScreenStepper steps={finalFlow} />
         <Stats
           items={[
             { value: "23 → 9 min", label: "Time to apply, in testing" },
@@ -76,6 +87,7 @@ function Body() {
             { label: "Additional information", src: img("old-6-additional-info.jpg") },
             { label: "Submit", src: img("old-6-submit.jpg") },
           ]}
+          caption="The old application, before my redesign."
         />
       </Section>
 
@@ -92,6 +104,7 @@ function Body() {
         <Subhead>1. Nothing checked what people typed</Subhead>
         <Annotated
           src={img("old-1-business-info-filled.jpg")}
+          caption="The old design, before my redesign."
           alt="Business information step with a made-up entity ID and tax ID filled in"
           marks={[
             { x: 60.5, y: 64, note: "Any business entity ID goes through, even one that is invalid or already in use. A typo or a bot with a random number reaches review." },
@@ -102,6 +115,7 @@ function Body() {
         <Subhead>2. Every business got every question</Subhead>
         <Annotated
           src={img("old-2-business-details.jpg")}
+          caption="The old design, before my redesign."
           alt="Business details step with the legal business structure options"
           marks={[
             { x: 36.8, y: 37.7, note: "A corporation and a sole proprietorship should lead to very different questions. Here the answer changes nothing, so a simple business still fills out everything." },
@@ -111,6 +125,7 @@ function Body() {
         <Subhead>3. The contacts page was a wall of text</Subhead>
         <Annotated
           src={img("old-4-business-contacts.jpg")}
+          caption="The old design, before my redesign."
           alt="Business contacts step with dense instructions"
           marks={[
             { x: 30.5, y: 30.5, note: "Who to add, how to add yourself and which roles to pick are all packed into one block of instructions, so it is hard to tell what the page is asking." },
@@ -121,6 +136,7 @@ function Body() {
         <Subhead>4. No guardrails on the details that matter</Subhead>
         <Annotated
           src={img("old-4-add-person.jpg")}
+          caption="The old design, before my redesign."
           alt="Add related person modal"
           marks={[
             { x: 31.5, y: 54.3, note: "Date of birth accepts any year, including 2026. Key people need to be at least 18." },
@@ -323,6 +339,7 @@ function Body() {
           beforeLabel="Before"
           afterLabel="After"
           ratio={SCREEN}
+          caption="Before: the old contacts page. After: my redesign."
         />
         <Quote>In testing, this was one of the parts people understood best.</Quote>
         <Gallery>
@@ -449,6 +466,42 @@ function Body() {
   );
 }
 
+const rundown: Rundown = {
+  lead: <ScreenStepper steps={finalFlow} />,
+  beats: [
+    {
+      text: "Opening a business account at Loop, a Canadian fintech, meant one long form for every kind of business. Nothing checked what people typed, and fewer than half of sign-ups finished business verification.",
+      visual: <Figure src={img("old-1-business-info-filled.jpg")} alt="The old business information step, with a made-up entity ID and tax ID accepted" caption="The old design, before my redesign." wide />,
+    },
+    {
+      text: "I redesigned the whole flow. An eligibility check now comes first, the business registry fills in most fields, and ownership is drawn as a tree instead of described in a paragraph.",
+      visual: (
+<Compare
+          before={img("old-4-business-contacts.jpg")}
+          after={img("new-contacts-tree.jpg")}
+          ratio={SCREEN}
+          caption="Before: the old contacts page. After: my redesign."
+        />
+      ),
+    },
+    {
+      text: "In testing, the time to apply fell from 23 minutes to 9. The design was approved and ships in Q4 2026.",
+      visual: (
+        <>
+          <Stats
+            items={[
+              { value: "23 → 9 min", label: "Time to apply, in testing" },
+              { value: "8 weeks", label: "From audit to approved design" },
+              { value: "14", label: "Prototype versions" },
+            ]}
+          />
+          <Figure src={img("new-eligible.jpg")} alt="The new eligibility result screen" wide />
+        </>
+      ),
+    },
+  ],
+};
+
 export const loopOnboarding: CaseStudy = {
   meta: {
     slug: "loop-onboarding",
@@ -463,4 +516,5 @@ export const loopOnboarding: CaseStudy = {
     sections,
   },
   Body,
+  rundown,
 };

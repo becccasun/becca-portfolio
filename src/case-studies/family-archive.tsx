@@ -42,6 +42,7 @@ function Body() {
             clicked through for real.
           </p>
         </Prose>
+        <Figure src={img("s-home.jpg")} alt="The finished Family Archive home page" wide />
         <Stats
           items={[
             { value: "1 week", label: "Solo sprint" },
@@ -132,7 +133,7 @@ function Body() {
             primary button was white on light blue at about 2.6:1, which fails contrast. Paper on ink is about 17:1.
           </p>
         </Prose>
-        <Compare before={img("home-before.jpg")} after={img("home-after.jpg")} ratio="1512 / 840" />
+        <Compare before={img("home-before.jpg")} after={img("home-after.jpg")} ratio="1512 / 840" caption="Before: my earlier class template. After: the final theme." />
         <Figure src={img("colors.jpg")} alt="The five colors: Ink, Paper, Archive Tan, Graphite and Stamp Red" wide />
         <Figure src={img("contrast.jpg")} alt="Contrast pairs for buttons, body text, captions and errors, all passing WCAG AA" wide />
       </Section>
@@ -146,7 +147,7 @@ function Body() {
             a bit like an old letter. Plex Mono does labels, prices and buttons, like a typed file label.
           </p>
         </Prose>
-        <Figure src={img("foundations-early.jpg")} alt="Early foundations with three typefaces and FA-K01 catalog numbers" wide />
+        <Figure src={img("foundations-early.jpg")} alt="Early foundations with three typefaces and FA-K01 catalog numbers" caption="An early pass, not the final system." wide />
         <Figure src={img("type.jpg")} alt="Final typefaces: Newsreader and IBM Plex Mono" wide />
 
         <Subhead>Catalog numbers, gone</Subhead>
@@ -171,7 +172,7 @@ function Body() {
             Family Books).
           </p>
         </Prose>
-        <Compare before={img("nav-before.jpg")} after={img("nav-after.jpg")} ratio="1512 / 811" />
+        <Compare before={img("nav-before.jpg")} after={img("nav-after.jpg")} ratio="1512 / 811" caption="Before: my first navigation. After: the final one." />
       </Section>
 
       <Section id="features" title="Every step tells you what just happened and what's next">

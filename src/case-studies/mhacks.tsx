@@ -2,7 +2,7 @@ import { Section, Subhead, Prose, Stats, Figure, Gallery } from "@/components/ca
 import ScaledEmbed from "@/components/case/ScaledEmbed";
 import WalletPass from "@/components/case/WalletPass";
 import PosterGrid from "@/components/case/PosterGrid";
-import type { CaseStudy } from "./types";
+import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
 const img = (f: string) => withBase(`/work/mhacks/${f}`);
@@ -187,6 +187,58 @@ function Body() {
   );
 }
 
+const rundown: Rundown = {
+  beats: [
+    {
+      text: "MHacks is the University of Michigan's hackathon. As design chair on a team of four, I led one brand for the 2026 event: Michigan's flowers, rendered through ASCII and pixel art.",
+      visual: (
+        <PosterGrid
+          items={[
+            { src: img("post-countdown.jpg"), alt: "Early applications close today, in pink pixel type" },
+            { src: img("post-rsvps.jpg"), alt: "Early App RSVPs due today, decorated with bouquet stickers" },
+            { src: img("post-speakers.jpg"), alt: "Speaker reveal for the co-founders of Beli" },
+            { src: img("post-sponsors.jpg"), alt: "Thank you to our Thrive sponsors" },
+            { src: img("post-festifall.jpg"), alt: "MHacks at Festifall, on a blue CRT screen" },
+            { src: img("post-thanks.jpg"), alt: "Thank you to hackers, sponsors, judges, volunteers and the MHacks team" },
+          ]}
+        />
+      ),
+    },
+    {
+      text: "The brand ran across the website, two mini games, a digital check-in pass, social posters, the stage deck, the hacker t-shirt and a giant prize check. I designed and built mhacks.org myself and coded the front end of both games.",
+      visual: (
+        <>
+          <Figure src={img("site-hero.jpg")} alt="The mhacks.org hero: a blurred garden with an ASCII lens over part of the photo" wide />
+          <Gallery>
+            <Figure src={img("poster-ticket.jpg")} alt="The boarding pass maker" />
+            <Figure src={img("poster-bouquet.jpg")} alt="The bouquet builder" />
+          </Gallery>
+        </>
+      ),
+    },
+    {
+      text: "About 2,000 people applied and about 600 hackers attended. Each one checked in with a branded Apple Wallet pass, and we printed around 900 t-shirts.",
+      visual: (
+        <>
+          <Stats
+            items={[
+              { value: "~2,000", label: "Applications" },
+              { value: "800", label: "Accepted and RSVPed" },
+              { value: "~600", label: "Hackers on site" },
+              { value: "900", label: "T-shirts printed" },
+            ]}
+          />
+          <Gallery>
+            <Figure src={img("hackers-tees.jpg")} alt="Four hackers wearing the MHacks 2026 t-shirt at their table" />
+            <Figure src={img("check.jpg")} alt="Two winners holding the giant MHacks 2026 check on stage" />
+          </Gallery>
+        </>
+      ),
+    },
+  ],
+  credit: "Event photos by Soyeon Kim.",
+};
+
 export const mhacks: CaseStudy = {
   meta: {
     slug: "mhacks",
@@ -200,4 +252,5 @@ export const mhacks: CaseStudy = {
     sections,
   },
   Body,
+  rundown,
 };

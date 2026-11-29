@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import s from "./case.module.css";
 
 // Sticky contents list; the section in view is highlighted.
-export default function Toc({ sections }: { sections: { id: string; title: string }[] }) {
+// `bare` drops the "Contents" label, for pages where the Full story / TL;DR switch sits in its place.
+export default function Toc({ sections, bare }: { sections: { id: string; title: string }[]; bare?: boolean }) {
   const [active, setActive] = useState(sections[0]?.id ?? "");
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export default function Toc({ sections }: { sections: { id: string; title: strin
 
   return (
     <nav className={s.toc} aria-label="Contents">
-      <p className={s.eyebrow}>Contents</p>
+      {!bare && <p className={s.eyebrow}>Contents</p>}
       <ol>
         {sections.map((x) => (
           <li key={x.id}>

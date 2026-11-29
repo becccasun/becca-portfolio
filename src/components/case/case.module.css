@@ -46,3 +46,51 @@
   .cover { height: clamp(220px, 36vh, 400px); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Full story / TL;DR switch: sits at the top of the fixed side column, where the Contents label was.
+   A thumb slides between the two halves; the contents list fades out with the full story. */
+.side { position: sticky; top: 96px; display: flex; flex-direction: column; gap: var(--space-24); }
+.side .toc { position: static; }
+.views {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; align-self: flex-start; padding: var(--space-2);
+  border-radius: var(--radius-full); background: var(--hover-wash);
+}
+.thumb {
+  position: absolute; top: var(--space-2); bottom: var(--space-2); left: var(--space-2); width: calc(50% - var(--space-2));
+  border-radius: var(--radius-full); background: var(--bg); box-shadow: 0 1px 3px var(--black-a8);
+  transition: translate var(--dur-base) var(--ease-out);
+}
+.layout[data-view="tldr"] .thumb { translate: 100% 0; }
+.view {
+  position: relative; min-height: 28px; padding: 0 var(--space-12); border-radius: var(--radius-full); white-space: nowrap;
+  font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 500; color: var(--muted);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.view[aria-selected="true"] { color: var(--ink); }
+.view:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+@media (hover: hover) { .view:hover { color: var(--ink); } }
+.sideToc { transition: opacity var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out), visibility 0s; }
+.layout[data-view="tldr"] .sideToc {
+  opacity: 0; translate: 0 calc(var(--space-8) * -1); visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out), visibility 0s var(--dur-base);
+}
+.panel { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: reduce) { .thumb, .view, .sideToc, .layout[data-view="tldr"] .sideToc { transition: none; } }
+
+/* TL;DR: a short paragraph, then the visual that carries it */
+.rundown { display: flex; flex-direction: column; gap: var(--space-72); }
+.beat { display: flex; flex-direction: column; gap: var(--space-16); }
+.beatText { font-size: var(--fs-20); line-height: var(--lh-20); letter-spacing: var(--ls-20); color: var(--ink); }
+.credit { font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); margin-top: calc(var(--space-48) * -1); }
+.readOn { margin-top: var(--space-64); }
+
+@media (max-width: 960px) {
+  .side { position: static; margin-bottom: var(--space-32); }
+  .sideToc { display: none; }
+  .views { display: grid; align-self: stretch; padding: var(--space-4); }
+  .thumb { top: var(--space-4); bottom: var(--space-4); left: var(--space-4); width: calc(50% - var(--space-4)); }
+  .view { min-height: 44px; font-size: var(--fs-14); line-height: var(--lh-14); }
+  .rundown { gap: var(--space-48); }
+  .beatText { font-size: var(--fs-17); line-height: var(--lh-17); letter-spacing: var(--ls-17); }
+  .credit { margin-top: calc(var(--space-24) * -1); }
+}

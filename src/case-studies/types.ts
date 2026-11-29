@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 // One case study: the header facts plus a Body component written with the blocks in
 // components/case/blocks. `sections` drives the contents list; each id must match a
@@ -22,4 +22,11 @@ export type CaseMeta = {
   sections: { id: string; title: string }[];
 };
 
-export type CaseStudy = { meta: CaseMeta; Body: ComponentType };
+// The TL;DR view: two or three beats, each a short paragraph followed by the visual that carries it.
+// Keep the text of all beats together under 100 words (about 20 seconds of reading), and only
+// use facts that are already in the Body. `credit` is for photo credits when a beat shows photos.
+export type RundownBeat = { text: string; visual?: ReactNode };
+// `lead` is the finished design, shown before the first beat so the TL;DR never opens on an old screen.
+export type Rundown = { lead?: ReactNode; beats: RundownBeat[]; credit?: string };
+
+export type CaseStudy = { meta: CaseMeta; Body: ComponentType; rundown?: Rundown };

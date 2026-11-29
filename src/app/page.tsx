@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { heroBand, site, works } from "@/content";
 import Header from "@/components/Header";
 import HeroCanvas from "@/components/HeroCanvas";
@@ -8,6 +9,8 @@ import HoverClip from "@/components/HoverClip";
 import Reveal from "@/components/Reveal";
 import s from "./page.module.css";
 import { withBase } from "@/lib/base";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

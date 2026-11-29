@@ -91,10 +91,11 @@ export function Annotated({ src, alt = "", marks, caption, tone = "friction" }: 
           <span key={i} className={s.mark} style={{ left: `${m.x}%`, top: `${m.y}%` }}>{i + 1}</span>
         ))}
       </div>
+      {/* sits right under the image, above the notes, so a label like "the old design" reads with the screenshot */}
+      {caption && <figcaption className={s.caption}>{caption}</figcaption>}
       <ol className={s.marks}>
         {marks.map((m, i) => <li key={i}><span className={s.markNum}>{i + 1}</span>{m.note}</li>)}
       </ol>
-      {caption && <figcaption className={s.caption}>{caption}</figcaption>}
     </figure>
   );
 }
