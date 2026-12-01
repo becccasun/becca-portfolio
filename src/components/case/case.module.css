@@ -8,6 +8,9 @@
 }
 .cover { position: relative; }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a banner cover keeps its own shape; on a narrow screen it stops shrinking and crops from the bottom edge */
+.cover[data-banner] { height: auto; min-height: 200px; }
+.cover[data-banner] img { object-position: center bottom; }
 
 .layout {
   width: min(var(--page), calc(100% - 32px)); margin: 0 auto;

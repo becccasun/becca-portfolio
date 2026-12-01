@@ -10,6 +10,8 @@ export type CaseMeta = {
   /** "contain" shows the whole cover on `coverBg` instead of cropping it to fill */
   coverFit?: "contain";
   coverBg?: string;
+  /** a banner drawn at this width / height: the cover takes the banner's shape so the whole picture shows */
+  coverRatio?: string;
   concept?: string;
   role: string[];
   duration: string[];

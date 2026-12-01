@@ -506,7 +506,8 @@ export const loopOnboarding: CaseStudy = {
   meta: {
     slug: "loop-onboarding",
     title: "Loop Client Onboarding",
-    cover: img("onboarding.jpg"),
+    cover: img("header.jpg"),
+    coverRatio: "3200 / 664",
     concept: "Bring clarity and trust to opening a fintech account through a redesigned flow and a UX refresh.",
     role: ["Sole Product Designer"],
     duration: ["8 weeks", "Summer 2026"],

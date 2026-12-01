@@ -36,7 +36,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <Header />
       <article className={s.page}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className={s.cover} style={meta.coverBg ? { background: meta.coverBg } : undefined}>
+        <div
+          className={s.cover}
+          data-banner={meta.coverRatio ? "" : undefined}
+          style={{ background: meta.coverBg, aspectRatio: meta.coverRatio }}
+        >
           {meta.cover ? <img src={meta.cover} alt="" style={meta.coverFit ? { objectFit: meta.coverFit } : undefined} /> : "Cover image"}
         </div>
 
