@@ -24,7 +24,7 @@ If something has no component, compose it from layout + Text + tokens in a modul
 - Routes go in `src/app/<route>/page.tsx` with a `<route>.module.css` beside it. Next.js here is v16: check `node_modules/next/dist/docs/` before using an API you are unsure of.
 - Import: `import { Page, Section, Stack, Grid, Text, Button } from "@/design-system";`
 - Module CSS reads semantic tokens only: `var(--ink)`, `var(--line)`, `var(--space-24)`, `var(--radius-12)`, `var(--shadow-rim-inset)`, `var(--fs-14)`. No hex, rgb or raw font sizes. Edges are inset shadows, not borders.
-- Copy: no em dashes (use a colon, comma, period or " · "). Headings regular weight. Only eyebrows are caps.
+- Copy: no em dashes (use a colon, comma or period) and no middle dot between pieces of text. Headings regular weight. Only eyebrows are caps.
 - Hover effects behind `@media (hover: hover)`, motion with a `prefers-reduced-motion` path, one column under 720px.
 - Unfinished or unlisted pages get `robots: { index: false, follow: false }` in their metadata.
 

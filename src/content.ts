@@ -3,12 +3,29 @@
 // Selected works, in display order. Each opens /work/<slug>. Entries without an image show a
 // blank panel; kicker and blurb are optional.
 export const works: { slug: string; title: string; kicker?: string; blurb?: string; image?: string; video?: string; fit?: "contain"; bg?: string; pad?: string; comingSoon?: boolean }[] = [
-  { slug: "loop-onboarding", title: "Loop Client Onboarding", kicker: "PRODUCT DESIGN INTERN \u2022 SUMMER 2026", blurb: "Designing and prototyping an end-to-end fintech product onboarding flow.", image: "/works/loop-onboarding.jpg?v=2" },
-  { slug: "feature-discovery", title: "Feature Discovery UX Research", kicker: "LEAD USER RESEARCHER + DESIGNER \u2022 SPRING 2026", blurb: "Spearheaded high signal qualitative research & user interviews with Firmware Engineers", image: "/works/embedder.png" },
-  { slug: "aspect", title: "Aspect", kicker: "PRODUCT DESIGN CONSULTANT \u2022 FALL 2026", blurb: "Lightweight agent harness that makes the AE video editing process hassle-free.", image: "/works/aspect.png", comingSoon: true },
-  { slug: "design-mcp", title: "Design MCP + Agentic Design System", kicker: "PRODUCT DESIGN INTERN \u2022 FALL 2026", blurb: "Building an original design skill MCP that operates autonomously with a refreshed token and component system.", image: "/works/design-mcp.jpg" },
-  { slug: "mhacks", title: "MHacks Design Suite", kicker: "DESIGN CHAIR \u2022 2026", blurb: "Led a four-person team on one brand of flowers and ASCII across a website, two mini games, print, merch and stage", image: "/work/mhacks/hover-poster.jpg", video: "/work/mhacks/hover.mp4" },
-  { slug: "agentmail", title: "AgentMail Product Demo", kicker: "PRODUCT DESIGNER \u2022 FALL 2025", blurb: "Designed an interactive landing-page demo that shows an AI agent sending email from three perspectives", image: "/works/agentmail.png" },
+  { slug: "loop-onboarding", title: "Loop Client Onboarding", kicker: "PRODUCT DESIGN INTERN, SUMMER 2026", blurb: "Designing and prototyping an end-to-end fintech product onboarding flow.", image: "/works/loop-onboarding.jpg?v=2" },
+  { slug: "feature-discovery", title: "Feature Discovery UX Research", kicker: "LEAD USER RESEARCHER + DESIGNER, SPRING 2026", blurb: "Spearheaded high signal qualitative research & user interviews with Firmware Engineers", image: "/works/embedder.png" },
+  { slug: "aspect", title: "Aspect", kicker: "PRODUCT DESIGN CONSULTANT, FALL 2026", blurb: "Lightweight agent harness that makes the AE video editing process hassle-free.", image: "/works/aspect.png", comingSoon: true },
+  { slug: "design-mcp", title: "Design MCP + Agentic Design System", kicker: "PRODUCT DESIGN INTERN, FALL 2026", blurb: "Building an original design skill MCP that operates autonomously with a refreshed token and component system.", image: "/works/design-mcp.jpg" },
+  { slug: "mhacks", title: "MHacks Design Suite", kicker: "DESIGN CHAIR, 2026", blurb: "Led a four-person team on one brand of flowers and ASCII across a website, two mini games, print, merch and stage", image: "/work/mhacks/hover-poster.jpg", video: "/work/mhacks/hover.mp4" },
+  { slug: "agentmail", title: "AgentMail Product Demo", kicker: "PRODUCT DESIGNER, FALL 2025", blurb: "Designed an interactive landing-page demo that shows an AI agent sending email from three perspectives", image: "/works/agentmail.png" },
+];
+
+// The /grad page: six pieces for graduate school applications, in reading order. The wording is
+// Rebecca's. `cases` lists the case studies a piece opens; a piece with none stays off the page
+// until its case study is written. `field` is the discipline, shown under the title.
+// A short statement under the page title: what Rebecca wants to study and why these six. Hers to write;
+// the page leaves the space out while this is empty.
+export const gradStatement = "";
+
+// `detail` follows the field after a comma: the year, and who made the piece. No middle dots.
+export const gradWorks: { title: string; field: string; detail?: string; blurb: string; image?: string; video?: string; fit?: "contain"; cases: { slug: string; label: string }[] }[] = [
+  { title: "MHacks Website", field: "Web design and brand direction", detail: "2026, designed and built solo as design chair", blurb: "A public-facing marketing site I designed for the biggest hackathon in the Midwest. I also directed the nature-themed branding for this year.", image: "/work/mhacks/hover-poster.jpg", video: "/work/mhacks/hover.mp4", cases: [{ slug: "mhacks-website", label: "Read the case study" }] },
+  { title: "Design Notebook", field: "Print and editorial", detail: "2024 to 2025, solo", blurb: "I manually curate one physically printed publication every year to document my works and learnings across design disciplines. I have three public notebooks.", image: "/work/design-notebook/map-cover.png", cases: [{ slug: "design-notebook", label: "Read the case study" }] },
+  { title: "Loop Client Onboarding & Design MCP", field: "Product design and design systems", detail: "2026, sole designer during an internship", blurb: "My internship project, where I researched, redesigned and developed client-facing onboarding flows and UI/UX experiences as the only designer at a fintech startup.", image: "/works/loop-onboarding.jpg?v=2", cases: [{ slug: "loop", label: "Read the case study" }, { slug: "loop-onboarding", label: "Client Onboarding in full" }, { slug: "design-mcp", label: "Design MCP in full" }] },
+  { title: "Atomik Light", field: "Painting and physical product", detail: "2026, solo", blurb: "A postcard club that stemmed from my love for oil painting and for nature, made with a twist by integrating NFC chips into each postcard.", image: "/work/atomik-light/studio.jpg", cases: [{ slug: "atomik-light", label: "Read the case study" }] },
+  { title: "\u201cInto that gentle night\u201d", field: "Architecture", detail: "2025, team of three", blurb: "An architecture competition project telling the story of the lingering memories of a person on their deathbed, in the form of a black-and-white cityscape.", image: "/work/gentle-night/aerial.jpg", cases: [{ slug: "gentle-night", label: "Read the case study" }] },
+  { title: "Headspace Research", field: "User research", detail: "2026, team of four", blurb: "A group project for SI 303, a qualitative research class at the University of Michigan. We interviewed students about how they handle stress, then tested the Headspace app with twelve people.", image: "/work/headspace-research/themes.jpg?v=2", cases: [{ slug: "headspace-research", label: "Read the case study" }] },
 ];
 
 // Credits band along the bottom of the hero

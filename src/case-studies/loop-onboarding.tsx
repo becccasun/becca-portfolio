@@ -101,7 +101,7 @@ function Body() {
           </p>
         </Prose>
 
-        <Subhead>1. Nothing checked what people typed</Subhead>
+        <Subhead>Nothing checked what people typed</Subhead>
         <Annotated
           src={img("old-1-business-info-filled.jpg")}
           caption="The old design, before my redesign."
@@ -112,7 +112,7 @@ function Body() {
           ]}
         />
 
-        <Subhead>2. Every business got every question</Subhead>
+        <Subhead>Every business got every question</Subhead>
         <Annotated
           src={img("old-2-business-details.jpg")}
           caption="The old design, before my redesign."
@@ -122,7 +122,7 @@ function Body() {
           ]}
         />
 
-        <Subhead>3. The contacts page was a wall of text</Subhead>
+        <Subhead>The contacts page was a wall of text</Subhead>
         <Annotated
           src={img("old-4-business-contacts.jpg")}
           caption="The old design, before my redesign."
@@ -133,7 +133,7 @@ function Body() {
           ]}
         />
 
-        <Subhead>4. No guardrails on the details that matter</Subhead>
+        <Subhead>No guardrails on the details that matter</Subhead>
         <Annotated
           src={img("old-4-add-person.jpg")}
           caption="The old design, before my redesign."
@@ -263,7 +263,7 @@ function Body() {
             the check pays for itself.
           </p>
           <p>
-            The final check isn&apos;t a single yes or no. Different answers lead to different outcomes:
+            Besides a pass, the check has three outcomes:
           </p>
         </Prose>
         <Decision
@@ -396,8 +396,8 @@ function Body() {
             <li>Select clients tried the flow, alongside internal stakeholders. That&apos;s where the 23-to-9-minute number comes from.</li>
           </ul>
           <p>
-            The make-and-break session surfaced a lot of friction I hadn&apos;t accounted for, and fixing that friction
-            made the final design better. I wrote everything up in a synthesis doc and worked through the findings in the next versions.
+            The make-and-break session surfaced a lot of friction I hadn&apos;t accounted for.
+            I wrote everything up in a synthesis doc and worked through the findings in the next versions.
           </p>
         </Prose>
       </Section>
@@ -451,7 +451,7 @@ function Body() {
             a blank review period is where people were getting lost.
           </p>
           <p>
-            <strong>Leave a trail.</strong> Next time I&apos;d document every change and every new decision as I go.
+            <strong>Leave a trail of decisions.</strong> Next time I&apos;d document every change and every new decision as I go.
             Some choices, like a specific word or layout, aren&apos;t obvious, and whoever picks this up next
             deserves to know why they were made.
           </p>
@@ -506,8 +506,8 @@ export const loopOnboarding: CaseStudy = {
   meta: {
     slug: "loop-onboarding",
     title: "Loop Client Onboarding",
-    cover: img("header.jpg"),
-    coverRatio: "3200 / 664",
+    cover: img("header.jpg?v=2"),
+    coverRatio: "3644 / 756",
     concept: "Bring clarity and trust to opening a fintech account through a redesigned flow and a UX refresh.",
     role: ["Sole Product Designer"],
     duration: ["8 weeks", "Summer 2026"],

@@ -79,7 +79,7 @@ const Block = ({ text }: { text: string }) => {
   return <p>{text}</p>;
 };
 
-/** "PRODUCT DESIGN INTERN · SUMMER 2026" → "Product Design Intern · Summer 2026" */
+/** "PRODUCT DESIGN INTERN, SUMMER 2026" → "Product Design Intern, Summer 2026" */
 const titleCase = (t: string) => t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
 /** Real projects the answer tagged, in order, at most three. */
@@ -338,7 +338,7 @@ export default function Chat() {
                               <span className={s.cover} style={p.image ? { backgroundImage: `url(${withBase(p.image)})` } : undefined} />
                               <span className={s.cardText}>
                                 <b>{p.title}</b>
-                                <span>{p.kicker && titleCase(p.kicker.replace(" \u2022 ", " · "))}</span>
+                                <span>{p.kicker && titleCase(p.kicker)}</span>
                               </span>
                               <span className={s.go} aria-hidden>→</span>
                             </Link>

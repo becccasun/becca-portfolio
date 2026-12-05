@@ -24,7 +24,7 @@ function Body() {
         <Prose>
           <p>
             AgentMail is a YC S25 startup that gives AI agents their own email inboxes. Developers use the AgentMail API to
-            create inboxes and send, receive and reply to messages in code. The product is powerful, but an API is
+            create inboxes and send, receive and reply to messages in code. An API is
             hard to show off on a landing page.
           </p>
           <p>
@@ -67,7 +67,7 @@ function Body() {
       <Section id="audience" title="I designed for busy people who don't speak AI">
         <Prose>
           <p>
-            With such a narrow scope, everything came down to knowing exactly who I was serving. The people watching
+            With such a narrow scope, I had to know who I was serving. The people watching
             this demo aren&apos;t necessarily developers. They&apos;re busy, they want something to take work off their
             plate, and they don&apos;t have much AI fluency. They also need to trust the agent enough to hand over their inbox.
           </p>
@@ -163,7 +163,7 @@ function Body() {
         <Prose>
           <p>
             Before anything happens, a notification from your manager tells you to reach 50 sales over email by the end of the day.
-            The notification is there purely for storytelling, so visitors immediately understand what they&apos;re looking at and
+            The notification is there for storytelling, so visitors immediately understand what they&apos;re looking at and
             whose shoes they&apos;re in.
           </p>
         </Prose>

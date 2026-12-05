@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import PlayBoard from "@/components/PlayBoard";
 import { fetchNotes, notesReady } from "@/lib/notes";
 
-export const metadata: Metadata = { title: "Play · Rebecca Sun" };
+export const metadata: Metadata = { title: "Play, by Rebecca Sun" };
 
 export default async function PlayPage() {
   // The message board's notes ship with the page, so they show with everything else instead of after a fetch

@@ -164,7 +164,7 @@ function Body() {
         <Figure src={img("check.jpg")} alt="Two winners holding the giant MHacks 2026 $5,000 check on stage" wide />
       </Section>
 
-      <Section id="reflection" title="Consistency comes from a shared reason, not a rulebook">
+      <Section id="reflection" title="Consistency came from a shared reason">
         <Prose>
           <p>
             <strong>Agree on why before you design anything.</strong> With four designers at different levels, the

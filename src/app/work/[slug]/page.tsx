@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = getCase(slug);
   if (!c) return {};
   return isUnlisted(slug)
-    ? { title: `${c.meta.title} · Rebecca Sun`, robots: { index: false, follow: false } }
-    : { title: `${c.meta.title} · Rebecca Sun` };
+    ? { title: `${c.meta.title}, by Rebecca Sun`, robots: { index: false, follow: false } }
+    : { title: `${c.meta.title}, by Rebecca Sun` };
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {

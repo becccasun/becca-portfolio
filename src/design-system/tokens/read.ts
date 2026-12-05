@@ -17,8 +17,8 @@ export function readTokens(): TokenGroup[] {
     const head = line.match(/\/\* ── (?:\d\. )?(.+?) ─/);
     if (head) { current = { title: head[1].replace(/\s*\(.*\)$/, ""), tokens: [] }; groups.push(current); continue; }
     const sub = line.match(/^\s*\/\* ([a-z][a-z ,:]+?)(?: \(.*\))? \*\/\s*$/);
-    if (sub && current && current.tokens.length) { current = { title: `${current.title.split(" · ")[0]} · ${sub[1]}`, tokens: [] }; groups.push(current); continue; }
-    if (sub && current) { current.title = `${current.title.split(" · ")[0]} · ${sub[1]}`; continue; }
+    if (sub && current && current.tokens.length) { current = { title: `${current.title.split(", ")[0]}, ${sub[1]}`, tokens: [] }; groups.push(current); continue; }
+    if (sub && current) { current.title = `${current.title.split(", ")[0]}, ${sub[1]}`; continue; }
     for (const m of line.matchAll(/(--[\w-]+):\s*([^;]+);(?:\s*\/\* (.+?) \*\/)?/g)) {
       current?.tokens.push({ name: m[1], value: m[2].trim(), note: m[3] });
     }

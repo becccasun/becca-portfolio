@@ -1,0 +1,30 @@
+.page { width: min(var(--page), calc(100% - 32px)); margin: 0 auto; padding: var(--space-120) 0 var(--space-120); }
+.head { display: flex; flex-direction: column; gap: var(--space-12); margin-bottom: var(--space-64); }
+.heading { font-size: var(--fs-56); line-height: var(--lh-56); letter-spacing: var(--ls-56); color: var(--black-a85); }
+.lead { font-size: var(--fs-15); line-height: var(--lh-15); color: var(--black-a55); }
+.statement { max-width: 720px; margin-top: var(--space-12); font-size: var(--fs-20); line-height: 30px; color: var(--black-a85); }
+
+/* One piece per row, in the order they should be read: picture on the left, words on the right */
+.list { list-style: none; display: flex; flex-direction: column; gap: var(--space-64); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-40); align-items: start; }
+.thumb { display: block; position: relative; width: 100%; aspect-ratio: 563 / 363; object-fit: cover; background: var(--panel); overflow: hidden; }
+.thumb > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.body { display: flex; flex-direction: column; gap: var(--space-12); max-width: 460px; padding-top: var(--space-4); }
+.title { font-size: var(--fs-28); line-height: 33.6px; letter-spacing: var(--ls-28); color: var(--dim); }
+.blurb { font-size: var(--fs-15); line-height: var(--lh-15); color: var(--black-a55); }
+.links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); margin-top: var(--space-8); font-size: var(--fs-15); line-height: var(--lh-15); color: var(--black-a85); }
+.field { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--hint); margin-top: calc(-1 * var(--space-6)); }
+
+@media (hover: hover) {
+  .links a:hover { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (max-width: 720px) {
+  .page { padding-top: var(--space-96); }
+  .head { margin-bottom: var(--space-40); }
+  .heading { font-size: var(--fs-40); line-height: 46px; }
+  .list { gap: var(--space-48); }
+  .row { grid-template-columns: 1fr; gap: var(--space-14); }
+  .title { font-size: var(--fs-24); line-height: 29px; }
+}

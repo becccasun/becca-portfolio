@@ -9,7 +9,7 @@ export default function Footer() {
       <nav className={s.links} aria-label="Contact">
         <a href="https://www.linkedin.com/in/beccasun/" target="_blank" rel="noreferrer">LINKEDIN</a>
         <a href="https://github.com/becccasun" target="_blank" rel="noreferrer">GITHUB</a>
-        <a href="https://x.com/beqscreatives" target="_blank" rel="noreferrer">X</a>
+        <a href="https://x.com/becccasun" target="_blank" rel="noreferrer">X</a>
         <a href="mailto:beccasun@umich.edu">EMAIL</a>
       </nav>
       <span className={s.slot} aria-hidden />

@@ -1,0 +1,35 @@
+/* Same three columns as the article rows on the Writing page, so both lists share their edges */
+.list { list-style: none; border-top: 1px solid var(--line-strong); }
+.list li { border-bottom: 1px solid var(--line-strong); }
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 140px; gap: var(--space-28); align-items: start; padding: var(--space-16) 0; }
+
+.kind { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--hint); }
+.author { color: var(--black-a55); }
+
+.body { display: flex; flex-direction: column; gap: var(--space-6); max-width: 620px; }
+.title { font-size: var(--fs-15); line-height: var(--lh-15); color: var(--black-a85); }
+.text {
+  font-size: var(--fs-15); line-height: var(--lh-15); color: var(--black-a85); white-space: pre-line; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+}
+.title + .text { color: var(--black-a55); -webkit-line-clamp: 2; }
+
+.images { display: flex; gap: var(--space-6); margin-top: var(--space-2); overflow: hidden; }
+.images img { flex: none; height: 96px; width: auto; max-width: 100%; object-fit: cover; background: var(--panel); }
+
+.date { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--hint); text-align: right; }
+
+@media (hover: hover) {
+  .row:hover .text, .row:hover .title { color: var(--black); }
+  .title + .text, .row:hover .title + .text { color: var(--black-a55); }
+}
+
+.more { margin-top: var(--space-12); padding: var(--space-6) 0; font-size: var(--fs-15); color: var(--black-a55); }
+.more:hover { color: var(--black-a85); }
+
+@media (max-width: 720px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8) var(--space-12); }
+  .kind { flex-direction: row; flex-wrap: wrap; gap: 0 var(--space-8); }
+  .body { grid-column: 1 / -1; grid-row: 2; }
+  .images img { height: 72px; }
+}

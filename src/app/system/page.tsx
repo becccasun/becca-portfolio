@@ -11,26 +11,26 @@ import s from "./system.module.css";
 
 // The design system's living reference: every token in src/design-system/tokens, every
 // component and decor piece, in each state. Unlisted, like the class-only case pages.
-export const metadata: Metadata = { title: "Design System · Rebecca Sun", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Design System, by Rebecca Sun", robots: { index: false, follow: false } };
 
 const TYPE: { variant: TextVariant; figma: string; spec: string; sample: string }[] = [
-  { variant: "display", figma: "Display", spec: "60 / 72 · -1.2", sample: "Artful experiences" },
-  { variant: "heading-1", figma: "Heading/1", spec: "40 / 48 · -1.2", sample: "Loop Client Onboarding" },
-  { variant: "heading-2", figma: "Heading/2", spec: "30 / 39 · -0.6", sample: "Rebecca is a full-stack designer" },
-  { variant: "heading-3", figma: "Heading/3", spec: "28 / 34 · -0.56", sample: "Design MCP + Agentic Design System" },
-  { variant: "quote", figma: "Quote", spec: "24 / 31 · -0.48", sample: "I just want to see my money move." },
-  { variant: "lead", figma: "Lead", spec: "20 / 28 · -0.4", sample: "Twenty-three interviews, one question" },
-  { variant: "body-large", figma: "Body/Large", spec: "17 / 27 · -0.17", sample: "Case-study prose sits at seventeen pixels on twenty-seven." },
-  { variant: "body", figma: "Body/Default", spec: "16 / 23.2 · -0.32", sample: "Everyday copy, nav links and buttons." },
+  { variant: "display", figma: "Display", spec: "60 / 72, -1.2", sample: "Artful experiences" },
+  { variant: "heading-1", figma: "Heading/1", spec: "40 / 48, -1.2", sample: "Loop Client Onboarding" },
+  { variant: "heading-2", figma: "Heading/2", spec: "30 / 39, -0.6", sample: "Rebecca is a full-stack designer" },
+  { variant: "heading-3", figma: "Heading/3", spec: "28 / 34, -0.56", sample: "Design MCP + Agentic Design System" },
+  { variant: "quote", figma: "Quote", spec: "24 / 31, -0.48", sample: "I just want to see my money move." },
+  { variant: "lead", figma: "Lead", spec: "20 / 28, -0.4", sample: "Twenty-three interviews, one question" },
+  { variant: "body-large", figma: "Body/Large", spec: "17 / 27, -0.17", sample: "Case-study prose sits at seventeen pixels on twenty-seven." },
+  { variant: "body", figma: "Body/Default", spec: "16 / 23.2, -0.32", sample: "Everyday copy, nav links and buttons." },
   { variant: "ui", figma: "UI/Default", spec: "15 / 22", sample: "Tables, option names, legends" },
-  { variant: "ui-medium", figma: "UI/Medium", spec: "15 / 22 · 500", sample: "Option names" },
+  { variant: "ui-medium", figma: "UI/Medium", spec: "15 / 22, 500", sample: "Option names" },
   { variant: "small", figma: "Small/Default", spec: "14 / 20", sample: "Captions, kickers, contents list" },
-  { variant: "small-light", figma: "Small/Light", spec: "14 / 16.8 · 300", sample: "Work card blurbs" },
+  { variant: "small-light", figma: "Small/Light", spec: "14 / 16.8, 300", sample: "Work card blurbs" },
   { variant: "caption", figma: "Caption", spec: "13 / 18", sample: "Chips, footer links, slips" },
   { variant: "micro", figma: "Micro/Default", spec: "12 / 16", sample: "Overlay tags and step numbers" },
-  { variant: "micro-strong", figma: "Micro/Strong", spec: "12 / 16 · 600", sample: "Mark numbers" },
-  { variant: "eyebrow", figma: "Eyebrow", spec: "12 / 16 · 0.08em caps", sample: "Role · Duration · Scope" },
-  { variant: "tag", figma: "Tag", spec: "11 / 14 · 500", sample: "Chosen" },
+  { variant: "micro-strong", figma: "Micro/Strong", spec: "12 / 16, 600", sample: "Mark numbers" },
+  { variant: "eyebrow", figma: "Eyebrow", spec: "12 / 16, 0.08em caps", sample: "Role, Duration, Scope" },
+  { variant: "tag", figma: "Tag", spec: "11 / 14, 500", sample: "Chosen" },
 ];
 
 const isColor = (t: Token) => /^(#|rgb|var\(--(white|black|gray|red|green|blue|orange|cream|khaki|yellow|olive|sticky|button|ink\b))/.test(t.value) && !t.name.endsWith("-rgb");
@@ -76,7 +76,7 @@ export default function SystemPage() {
         <ul className={s.typeList}>
           {TYPE.map((t) => (
             <li key={t.variant} className={s.typeRow}>
-              <span className={s.typeMeta}><code>{t.variant}</code><small>{t.figma} · {t.spec}</small></span>
+              <span className={s.typeMeta}><code>{t.variant}</code><small>{t.figma}, {t.spec}</small></span>
               <Text variant={t.variant} as="span">{t.sample}</Text>
             </li>
           ))}
@@ -207,7 +207,7 @@ export default function SystemPage() {
               <li key={d.name}>
                 <span className={s.catalogHead}><Text variant="ui-medium" as="span">{d.name}</Text><Tag variant={d.status === "shipped" ? "solid" : "overlay"}>{d.status}</Tag></span>
                 <Text variant="small" tone="soft">{d.what}</Text>
-                <Text variant="micro" tone="muted">{[d.where, d.code].filter(Boolean).join(" · ")}</Text>
+                <Text variant="micro" tone="muted">{[d.where, d.code].filter(Boolean).join(", ")}</Text>
               </li>
             ))}
           </ul>

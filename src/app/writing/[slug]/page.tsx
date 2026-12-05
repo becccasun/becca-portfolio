@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!found) return {};
   const { article } = found;
   // Medium published it first, so point crawlers there.
-  return { title: `${article.title} · Rebecca Sun`, description: article.excerpt, alternates: { canonical: article.href } };
+  return { title: `${article.title}, by Rebecca Sun`, description: article.excerpt, alternates: { canonical: article.href } };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,8 +37,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           {article.series && <p className={s.series}>{article.series}</p>}
           <h1 className={s.title}>{article.title}</h1>
           <p className={s.meta}>
-            <time dateTime={article.date}>{article.dateLabel}</time> · {article.minutes} min read
-            {article.publication && ` · ${article.publication}`}
+            <time dateTime={article.date}>{article.dateLabel}</time>, {article.minutes} min read
+            {article.publication && `, ${article.publication}`}
           </p>
         </header>
 
@@ -47,7 +47,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <footer className={s.foot}>
           <a href={article.href} target="_blank" rel="noreferrer">Read this on Medium ↗</a>
-          {article.tags.length > 0 && <p className={s.tags}>{article.tags.join(" · ")}</p>}
+          {article.tags.length > 0 && <p className={s.tags}>{article.tags.join(", ")}</p>}
         </footer>
 
         {(previous || next) && (

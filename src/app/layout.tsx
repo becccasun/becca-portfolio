@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Rebecca Sun",
-    // no og:title here, so each page's own <title> (About · Rebecca Sun, …) names its preview
+    // no og:title here, so each page's own <title> ("About Rebecca Sun", …) names its preview
     description: "Rebecca Sun is a full-stack designer building artful experiences.",
   },
   twitter: { card: "summary_large_image" },
@@ -59,7 +59,7 @@ const PERSON = {
   image: "https://www.rebeccasun.me/opengraph-image.jpg",
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Michigan" },
   knowsAbout: ["Product design", "UX design", "UX research", "Interaction design", "Design systems", "Prototyping", "Design engineering", "Figma"],
-  sameAs: ["https://www.linkedin.com/in/beccasun/", "https://github.com/becccasun", "https://x.com/beqscreatives"],
+  sameAs: ["https://www.linkedin.com/in/beccasun/", "https://github.com/becccasun", "https://x.com/becccasun"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

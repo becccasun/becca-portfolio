@@ -1,4 +1,4 @@
-# Rebecca Sun · Design System
+# Rebecca Sun Design System
 
 The guide for building anything new on rebeccasun.me. Read it before you design a screen, and keep it in step with the code: when a token, component or decor piece changes, this file changes with it.
 
@@ -226,7 +226,7 @@ Figma: an effect style per token (`shadow/rim`, `shadow/button`...).
 - Use rims (inset shadows) for edges and the grey steps for hierarchy
 - Keep headings regular weight with negative tracking
 - Let one piece of decor carry the personality of a screen
-- Write copy with colons, commas, periods or " · ", never em dashes
+- Write copy with colons, commas or periods. Never em dashes, and never a middle dot between pieces of text
 
 **Don't**
 - Don't tint the page or use color for structure; color means something

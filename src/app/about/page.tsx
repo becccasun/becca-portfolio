@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import s from "./about.module.css";
 import { withBase } from "@/lib/base";
 
-export const metadata: Metadata = { title: "About · Rebecca Sun" };
+export const metadata: Metadata = { title: "About Rebecca Sun" };
 
 const photos = [
   { src: "/about/photo-rebecca.jpg", alt: "Rebecca holding a gingerbread toy beside a red mailbox" },

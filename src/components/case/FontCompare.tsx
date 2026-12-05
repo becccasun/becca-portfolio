@@ -18,7 +18,7 @@ export default function FontCompare({ chosen = "DM Sans" }: { chosen?: string })
             <p className={s.fontName}>{f.name}{f.name === chosen && <span className={s.optTag}>Chosen</span>}</p>
             <p className={`${f.cls} ${s.fontAg}`}>Ag</p>
             <p className={`${f.cls} ${s.fontLine}`}>Move money with Loop</p>
-            <p className={`${f.cls} ${s.fontNums}`}>$45,000.00 · 0123456789</p>
+            <p className={`${f.cls} ${s.fontNums}`}>$45,000.00{"\u2003"}0123456789</p>
             <p className={s.optNote}>{f.note}</p>
           </div>
         ))}

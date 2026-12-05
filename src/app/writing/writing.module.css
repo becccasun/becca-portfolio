@@ -1,8 +1,13 @@
 .page { width: min(var(--page), calc(100% - 32px)); margin: 0 auto; padding: var(--space-120) 0 var(--space-120); }
 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-32); margin-bottom: var(--space-40); }
 .heading { max-width: 720px; font-size: var(--fs-56); line-height: var(--lh-56); letter-spacing: var(--ls-56); color: var(--black-a85); }
-.follow { flex: none; font-size: var(--fs-15); color: var(--black-a55); padding-bottom: var(--space-8); }
+.follow { flex: none; font-size: var(--fs-15); color: var(--black-a55); }
 .follow:hover { color: var(--black-a85); }
+
+.section + .section { margin-top: var(--space-72); }
+.sectionHead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-24); margin-bottom: var(--space-12); }
+.sectionTitle { font-size: var(--fs-20); line-height: 26px; color: var(--black-a85); }
+.links { display: flex; gap: var(--space-20); }
 
 .list { list-style: none; border-top: 1px solid var(--line-strong); }
 .list li { border-bottom: 1px solid var(--line-strong); }
@@ -10,6 +15,25 @@
 .thumb { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-6); background: var(--panel); }
 .thumb img { object-fit: cover; transition: scale 0.5s var(--ease-out); }
 .row:hover .thumb img { scale: 1.04; }
+
+/* The articles after the first three: closed, the top of the next one shows under a fade */
+.rest { border-top: 0; }
+.more { position: relative; }
+.clip { position: relative; height: var(--space-120); overflow: hidden; transition: height var(--dur-slow) var(--ease-out); }
+.clip::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--bg) 85%);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.more[data-open="true"] .clip::after { opacity: 0; }
+.toggle {
+  display: flex; align-items: center; gap: var(--space-6); min-height: 44px; margin: 0 auto;
+  padding: 0 var(--space-12); font-size: var(--fs-15); color: var(--black-a55);
+}
+.toggle:hover { color: var(--black-a85); }
+.chevron { transition: rotate var(--dur-base) var(--ease-out); }
+.more[data-open="true"] .chevron { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .clip, .clip::after, .chevron { transition: none; } }
 
 .body { display: flex; flex-direction: column; gap: var(--space-6); padding-top: var(--space-2); }
 .series { font-size: var(--fs-13); line-height: 16px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--hint); }

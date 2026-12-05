@@ -257,15 +257,15 @@ function Body() {
 
       <Section id="recommendations" title="Seven recommendations, each tied to something we saw">
         <Table
-          head={["", "Recommendation", "Why"]}
+          head={["Recommendation", "Why"]}
           rows={[
-            ["01", "Guided onboarding in VS Code, plus a walkthrough video", "Onboarding after install was unclear, and 73% didn't understand the console"],
-            ["02", "Separate “Send to device” from “Ask Embedder”", "People typed questions for the AI into the serial console"],
-            ["03", "Keyboard navigation and a command palette", "Mouse-only controls in a keyboard-first tool"],
-            ["04", "A consistent design system that matches familiar tools", "Controls behaved differently from the IDEs people already use"],
-            ["05", "Clearer terminal install steps, including the restart", "50% hit install issues and 60% skipped the terminal instructions"],
-            ["06", "Suggested prompts in the empty chat", "Over 60% never found commands, modes or attachments"],
-            ["07", "Make the two marketplace extensions easy to tell apart", "People weren't sure which extension to install"],
+            ["Guided onboarding in VS Code, plus a walkthrough video", "Onboarding after install was unclear, and 73% didn't understand the console"],
+            ["Separate “Send to device” from “Ask Embedder”", "People typed questions for the AI into the serial console"],
+            ["Keyboard navigation and a command palette", "Mouse-only controls in a keyboard-first tool"],
+            ["A consistent design system that matches familiar tools", "Controls behaved differently from the IDEs people already use"],
+            ["Clearer terminal install steps, including the restart", "50% hit install issues and 60% skipped the terminal instructions"],
+            ["Suggested prompts in the empty chat", "Over 60% never found commands, modes or attachments"],
+            ["Make the two marketplace extensions easy to tell apart", "People weren't sure which extension to install"],
           ]}
         />
         <Quote by="P14">When I first opened the extension I was a little lost as to what I should do first. Maybe if there were some options I could click on, it would give me a starting point.</Quote>
@@ -275,8 +275,8 @@ function Body() {
         <Prose>
           <p>
             The team already had questions about their interface going in, but they needed data before acting on
-            them. Our interviews gave them that. Not every recommendation was built, but together they helped the
-            team spot the low-hanging fruit: changes they could make quickly that would make a difference.
+            them. Our interviews gave them that. Not every recommendation was built, but together they showed the
+            team which changes they could make quickly.
             They also told us they valued that every recommendation came backed by numbers, along with the
             full transcripts, recordings, coded data and competitor analysis.
           </p>
@@ -300,7 +300,7 @@ function Body() {
             brief felt risky, but a focused question is what made the findings specific enough to act on.
           </p>
           <p>
-            <strong>Depth beat volume.</strong> Once answers started repeating, more sessions would only have added
+            <strong>Depth told us more than volume would have.</strong> Once answers started repeating, more sessions would only have added
             confidence to things we already knew. Longer sessions about people&apos;s own projects told us where they got
             stuck and why.
           </p>

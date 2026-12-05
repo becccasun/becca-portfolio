@@ -3,7 +3,7 @@ import ScreenStepper from "@/components/case/ScreenStepper";
 import Compare from "@/components/case/Compare";
 import Slideshow from "@/components/case/Slideshow";
 import ScaledEmbed from "@/components/case/ScaledEmbed";
-import type { CaseStudy } from "./types";
+import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
 // Unlisted: SI 407 midterm, shared by link only. Not in caseStudies, the homepage, nav or chat.
@@ -53,7 +53,7 @@ function Body() {
         />
       </Section>
 
-      <Section id="brief" title="The prompt was random, the people behind the brief weren't">
+      <Section id="brief" title="I drew a random prompt and pictured one shopper behind the brief">
         <Prose>
           <p>
             Everyone in the class drew a business and a visual direction at random. I got The Family Archive, paired
@@ -252,6 +252,38 @@ function Body() {
   );
 }
 
+const rundown: Rundown = {
+  beats: [
+    {
+      text: "The Family Archive is an online shop for people who inherit boxes of old photos, letters and tapes. Shoppers don't know what to buy first, and they're scared to mail originals that only exist once.",
+      visual: <Figure src={img("s-home.jpg")} alt="The finished Family Archive home page" wide />,
+    },
+    {
+      text: "For a one-week class sprint, I re-themed my earlier template through variables, from blue to ink on paper. I cut the catalog numbers and labels that only decorated the pages, and folded five category links into one catalogue.",
+      visual: <Compare before={img("home-before.jpg")} after={img("home-after.jpg")} ratio="1512 / 840" caption="Before: my earlier class template. After: the final theme." />,
+    },
+    {
+      text: "I designed six page types at two breakpoints with dark mode, then built the site in HTML, CSS and JS as a working prototype.",
+      visual: (
+        <>
+          <Stats
+            items={[
+              { value: "1 week", label: "Solo sprint" },
+              { value: "6", label: "Page types" },
+              { value: "2", label: "Breakpoints, plus dark mode" },
+              { value: "180", label: "Button variants" },
+            ]}
+          />
+          <Gallery>
+            <Figure src={img("m-home.jpg")} alt="Home on mobile" />
+            <Figure src={img("m-cart.jpg")} alt="Cart on mobile" />
+          </Gallery>
+        </>
+      ),
+    },
+  ],
+};
+
 export const familyArchive: CaseStudy = {
   meta: {
     slug: "family-archive-x7k2",
@@ -269,4 +301,5 @@ export const familyArchive: CaseStudy = {
     sections,
   },
   Body,
+  rundown,
 };

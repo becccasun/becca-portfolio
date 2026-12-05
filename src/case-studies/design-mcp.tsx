@@ -46,8 +46,8 @@ function Body() {
             vibe coded from scratch, which cost time and slowly pulled the product away from the brand.
           </p>
           <p>
-            Canadian business banking is dominated by the big five banks, so for a young fintech, looking trustworthy
-            and consistent matters a lot. The inconsistency in Loop&apos;s UI was holding the company back. What Loop did have
+            Canadian business banking is dominated by the big five banks, so a young fintech has to look trustworthy
+            and consistent. The inconsistency in Loop&apos;s UI was holding the company back. What Loop did have
             was a lean team that was open to trying new tools, so I decided the most useful thing I could build
             was a system of design tools that the whole company could use without me.
           </p>
@@ -118,7 +118,7 @@ function Body() {
             <li><strong>Engineering</strong> reached for Tailwind defaults because no design source of truth was part of their workflow. UX fell to front-end engineers who rarely had time to think through a whole flow.</li>
           </ul>
           <p>
-            The pattern was clear. People weren&apos;t opening Figma; they were opening Slack and asking me. With no
+            People who needed design opened Slack and asked me, and nobody opened Figma. With no
             other designer to own the system, a new Figma library would sit untouched by engineers whose default was
             to build in Claude Code.
           </p>
@@ -195,7 +195,7 @@ function Body() {
             I set up tokens in three layers: brand values at the bottom, aliases in the middle, and mappings at the
             surface. Two layers would have been enough for a lean team with one product, but this system was going to
             be used by AI agents. From studying how other companies built theirs, I learned that agents struggle
-            with raw values but do well with names that carry meaning, which is exactly what the alias layer gives
+            with raw values but do well with names that carry meaning, which is what the alias layer gives
             them.
           </p>
         </Prose>
@@ -381,12 +381,12 @@ function Body() {
       <Section id="reflection" title="What I'd carry into the next one">
         <Prose>
           <p>
-            <strong>As the only designer, build things that multiply.</strong> The leverage came from
+            <strong>As the only designer, build things that multiply.</strong> The biggest return came from
             building something that lets a company do design without waiting on me.
           </p>
           <p>
-            <strong>Start with three skills, not fifteen.</strong> I&apos;d ship prototypes, email and decks first,
-            measure use, then expand. Access isn&apos;t the same as adoption.
+            <strong>Next time I&apos;d start with three skills.</strong> I&apos;d ship prototypes, email and decks first,
+            measure use, then expand. Having access didn&apos;t make everyone a user.
           </p>
           <p>
             <strong>Automate the boring checks.</strong> I tested 200+ emails by hand across Gmail, Outlook, Apple
@@ -394,9 +394,8 @@ function Body() {
             exported manifest, would keep every skill in sync automatically.
           </p>
           <p>
-            <strong>The hard part is defining good.</strong> Which components exist, which tokens are current,
-            which colours are off limits, and what the system must never invent. Distribution without taste is just
-            more noise, faster.
+            <strong>The hard part is defining good.</strong> That meant writing down which components exist, which tokens are current,
+            which colours are off limits, and what the system must never invent.
           </p>
         </Prose>
       </Section>

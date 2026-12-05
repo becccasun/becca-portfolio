@@ -42,5 +42,5 @@ for (const f of files) {
     if (/font-size:\s*\d/.test(code)) { console.log(`! ${at}  raw font-size: use --fs-* or <Text variant>`); warnings++; }
   });
 }
-console.log(`\n${files.length} files · ${errors} undefined tokens · ${warnings} warnings`);
+console.log(`\n${files.length} files, ${errors} undefined tokens, ${warnings} warnings`);
 process.exit(errors ? 1 : 0);
