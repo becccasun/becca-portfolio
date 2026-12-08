@@ -168,7 +168,7 @@ export default function SystemPage() {
 
         <Spec title="Work card and well" wide>
           <div className={s.workBox}>
-            <WorkCard image={withBase(work.image)} bg={work.bg} kicker={work.kicker} title={work.title} blurb={work.blurb} />
+            <WorkCard image={withBase(work.image)} kicker={work.kicker} title={work.title} blurb={work.blurb} />
           </div>
           <Well className={s.wellBox}><div className={s.wellEmpty}>Media slot</div></Well>
         </Spec>

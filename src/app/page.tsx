@@ -45,13 +45,7 @@ export default function Home() {
           {works.map((w) => {
             const inner = (
               <>
-                {w.image && w.video ? (
-                  <HoverClip src={w.image} clip={w.video} alt="" className={s.workThumb} style={{ background: w.bg }} />
-                ) : (
-                  <div className={s.workThumb} style={{ background: w.bg }}>
-                    {w.image && <img src={withBase(w.image)} alt="" loading="lazy" />}
-                  </div>
-                )}
+                {w.image && w.video ? <HoverClip src={w.image} clip={w.video} alt="" className={s.workThumb} /> : w.image ? <img src={withBase(w.image)} alt="" className={s.workThumb} style={w.fit ? { objectFit: w.fit, background: w.bg, padding: w.pad, boxSizing: "border-box" } : undefined} /> : <div className={s.workThumb} aria-hidden />}
                 {w.kicker && <p className={s.workKicker}>{w.kicker}</p>}
                 <h2 className={s.workTitle}>{w.title}</h2>
               </>

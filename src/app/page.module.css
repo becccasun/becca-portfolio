@@ -92,13 +92,9 @@
    enter mid-scroll is what made the sheet hitch */
 .work:global(.reveal) { filter: none; transform: translateY(16px); }
 .work:global(.reveal.in) { transform: none; }
-/* One frame for every card: a flat colour from the project, with the key screen inset by 8% of the card's width.
-   The hover clip plays in the same inset. */
-.workThumb { position: relative; display: block; width: 100%; aspect-ratio: 563 / 363; margin-bottom: 15px; background: var(--panel); }
-.works .workThumb > img, .works .workThumb > video {
-  position: absolute; inset: 50% auto auto 8%; translate: 0 -50%; display: block;
-  width: 84%; height: auto; aspect-ratio: 946 / 514; object-fit: cover; border-radius: var(--radius-6);
-}
+.workThumb { display: block; width: 100%; aspect-ratio: 563 / 363; object-fit: cover; margin-bottom: 15px; background: var(--panel); }
+/* The still inside a hover-clip thumbnail is pinned to the box, so its own proportions can't stretch the box taller */
+.workThumb > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .workKicker { font-size: var(--fs-14); line-height: 16.8px; letter-spacing: 0; color: var(--tag); }
 .workTitle { font-size: var(--fs-28); line-height: 33.6px; letter-spacing: var(--ls-28); color: var(--dim); margin-top: var(--space-2); }
 
