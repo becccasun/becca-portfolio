@@ -40,8 +40,8 @@ export default function AboutPage() {
           <p>
             Understanding how people respond to the products and experiences around them keeps me on my toes as a
             creative. Chasing that question has put me in a lot of seats on product teams, including designer, PM, and
-            front-end developer, from YC Startups to self-initiated passion projects. Working across those roles pushes
-            me to learn how products and features comes together from first idea to shipped feature, and how to keep
+            front-end developer, from YC startups to self-initiated passion projects. Working across those roles pushes
+            me to learn how products and features come together from first idea to shipped feature, and how to keep
             stakeholders in sync along the way.
           </p>
           <p>
@@ -51,12 +51,12 @@ export default function AboutPage() {
           </p>
           <p>
             On campus, I direct A/Squared Magazine, a community of 60 student creators who come together to curate
-            original arts, culture, and fashion print magazines. I also design for premiere tech and builder
+            original arts, culture, and fashion print magazines. I also design for premier tech and builder
             communities at Michigan, including Atlas Digital, MHacks, and SHIFT Creator Space.
           </p>
           <p className={s.ps}>
             P.S. If creative side-quests (building taste, learning tools) sound like an ideal way to spend a 5-9 to
-            you, lets talk!
+            you, let&apos;s talk!
           </p>
         </div>
 

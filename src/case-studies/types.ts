@@ -16,6 +16,8 @@ export type CaseMeta = {
   role: string[];
   duration: string[];
   scope: string[];
+  /** replaces the Scope column in the header with a Status column */
+  status?: string[];
   // Fourth fact column: Toolkit when `tools` is set, otherwise Outcome.
   outcome?: string[];
   tools?: string[];

@@ -24,7 +24,7 @@ const finalFlow = [
 ];
 
 const headline = [
-  { value: "23 → 9 min", label: "Time to apply, in testing with staff and select clients" },
+  { value: "23 → 9 min", label: "Time to apply, in testing with around 20 staff and select clients" },
   { value: "14", label: "Versions of the onboarding prototype" },
   { value: "20–30", label: "Colleagues using the design skills regularly" },
 ];
@@ -249,17 +249,17 @@ function Body() {
         </Prose>
       </Section>
 
-      <Section id="standing" title="Approved for build, with testing numbers and no production data yet">
+      <Section id="standing" title="Shipped, with numbers from testing">
         <Prose>
           <p>
-            The onboarding design was approved and scheduled to ship in the last quarter of 2026. The fall from 23
-            minutes to 9 comes from testing with staff and select clients, and is a testing figure. There is no
-            production data yet.
+            The onboarding design was approved and has shipped. The fall from 23
+            minutes to 9 comes from testing with around 20 staff and select clients, and is a testing figure.
           </p>
           <p>
-            For the design tools, 55 people have access and around 20 to 30 use the skills regularly. Work such as
-            designing a new feature, which used to take the engineering team five days, now takes one. People have
-            kept using the tools since I left.
+            For the design tools, 55 people have access and around 20 to 30 use the skills regularly. One project
+            team told me that the design work for a task that used to take them around five days now takes one day
+            for a task of similar scope. That figure is their own account and covers the design work only, since
+            development takes the same time as before. People have kept using the tools since I left.
           </p>
           <p>
             None of the skills publishes anything to customers. I wrote the rule below early, because Loop is
@@ -308,6 +308,11 @@ function Body() {
             <strong>I would start with three skills.</strong> Having access did not make everyone a user: 55 people
             could use the tools and fewer than 30 did. I would ship three skills first, measure use, then expand.
           </p>
+          <p>
+            <strong>What I want to look into next.</strong> The tools let people at Loop produce design work with no designer
+            in the room. Which design decisions can be written down as rules for an agent to follow, and which still
+            need a person&apos;s judgement?
+          </p>
         </Prose>
       </Section>
     </>
@@ -326,7 +331,7 @@ const rundown: Rundown = {
       visual: <Compare before={ob("old-4-business-contacts.jpg")} after={ob("new-contacts-tree.jpg")} ratio={SCREEN} caption="Before: the old contacts page. After: my redesign." />,
     },
     {
-      text: "The design was approved for build. In testing, time to apply fell from 23 minutes to 9. There is no production data yet.",
+      text: "The design was approved and has shipped. In testing, time to apply fell from 23 minutes to 9.",
       visual: <Stats items={headline} />,
     },
   ],
@@ -341,7 +346,8 @@ export const loopGrad: CaseStudy = {
     concept: "Redesign how a business applies for a financial account so applicants learn where they stand early, then build the tools that let a company with one designer keep designing.",
     role: ["Sole Product Designer"],
     duration: ["Summer 2026", "Internship"],
-    scope: ["Application flow", "Design system", "AI design tools", "Testing"],
+    scope: [],
+    status: ["Shipped"],
     tools: ["Figma", "Claude Code", "Storybook"],
     link: { label: "Open the onboarding prototype", href: PROTOTYPE },
     sections,

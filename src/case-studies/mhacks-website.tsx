@@ -1,5 +1,6 @@
 import { Section, Prose, Stats, Figure, Gallery } from "@/components/case/blocks";
 import ScaledEmbed from "@/components/case/ScaledEmbed";
+import ScreenCallouts from "@/components/case/ScreenCallouts";
 import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
@@ -104,8 +105,8 @@ function Body() {
           </p>
         </Prose>
         <Gallery>
-          <Figure src={img("version-1.jpg")} alt="Version 1 of the website: a blurred photo hero over plain white sections" caption="Version 1, set aside" />
-          <Figure src={img("version-2.jpg")} alt="Version 2 of the website: a pixelated apple blossom hero over sections framed by drawn flowers" caption="Version 2, set aside" />
+          <Figure src={img("version-1.jpg")} alt="Version 1 of the website: a blurred photo hero over plain white sections" caption="Version 1, partly kept" />
+          <Figure src={img("version-2.jpg")} alt="Version 2 of the website: a pixelated apple blossom hero over sections framed by drawn flowers" caption="Version 2, partly kept" />
         </Gallery>
       </Section>
 
@@ -140,11 +141,42 @@ function Body() {
             inside the same handmade world as the flowers.
           </p>
         </Prose>
-        <Figure src={img("timeline.jpg")} alt="The timeline section under a garland of lily of the valley" wide />
-        <Gallery>
-          <Figure src={img("sponsors.jpg")} alt="Sponsor logos shown as stickers on a dark green wall" />
-          <Figure src={img("garland.jpg")} alt="A garland of Michigan lily above the footer" />
-        </Gallery>
+        <ScreenCallouts
+          frame="wide"
+          ar={1440 / 900}
+          subject="MHacks website"
+          steps={[
+            {
+              label: "Garland",
+              src: img("timeline.jpg"),
+              title: "A garland hangs across each seam",
+              zoom: { scale: 1.15, at: 0.36, x: 0.5 },
+              callouts: [{ y: 0.3, text: "Lily of the valley, above the timeline" }],
+              boxes: [{ x: 0.11, y: 0.08, w: 0.79, h: 0.42 }],
+            },
+            {
+              label: "Species label",
+              src: img("timeline.jpg"),
+              title: "A small label names the species",
+              zoom: { scale: 3, at: 0.2, x: 0.66 },
+              callouts: [{ y: 0.146, text: "I drew every garland and label myself" }],
+              boxes: [{ x: 0.596, y: 0.1, w: 0.132, h: 0.092 }],
+            },
+            {
+              label: "Sponsors",
+              src: img("sponsors.jpg"),
+              title: "Sponsors sit on the page as stickers",
+              zoom: { scale: 1.6, at: 0.42, x: 0.5 },
+              callouts: [{ y: 0.355, text: "Very different logos stay inside the same handmade world as the flowers" }],
+              boxes: [{ x: 0.368, y: 0.31, w: 0.13, h: 0.09 }],
+            },
+            {
+              label: "Footer",
+              src: img("garland.jpg"),
+              title: "Michigan lily, above the footer",
+            },
+          ]}
+        />
       </Section>
 
       <Section id="build" title="Designing in code kept the handoff short">
@@ -188,6 +220,11 @@ function Body() {
             grounded design system under the site. A new team designs MHacks every year, and a shared base of fonts
             and skeuomorphic buttons, meaning buttons drawn to look like physical objects, could carry from one year
             to the next and be tweaked to fit that year&apos;s theme while keeping a similar visual language.
+          </p>
+          <p>
+            <strong>What I want to look into next.</strong> A new team starts the MHacks brand over every year. How much of a visual
+            system can pass from one year&apos;s team to the next and still leave the new team free to choose a theme
+            of their own?
           </p>
         </Prose>
       </Section>

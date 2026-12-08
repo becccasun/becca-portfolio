@@ -1,5 +1,6 @@
 import { Section, Subhead, Prose, Stats, Decision, Figure, Gallery } from "@/components/case/blocks";
 import Slideshow from "@/components/case/Slideshow";
+import ScreenCallouts from "@/components/case/ScreenCallouts";
 import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
@@ -59,7 +60,7 @@ function Body() {
           </p>
           <p>
             The story was mostly set by then. I helped choose the busy salesperson as the person the demo speaks to.
-            The rest was mine to decide: who the demo was for, which views to show, and what happens in each.
+            The rest was mine to decide: which views to show, and what happens in each.
           </p>
         </Prose>
       </Section>
@@ -150,40 +151,47 @@ function Body() {
       </Section>
 
       <Section id="details" title="Every detail leaned on something people already know">
-        <Subhead>Liquid glass for a product on the frontier</Subhead>
-        <Prose>
-          <p>
-            AgentMail&apos;s brand is about efficiency: automating email and finding leads is ergonomic, fast and
-            technical. Handing your outreach to AI is about as modern as email gets, so I used liquid glass for the
-            toggle and the banners to carry that feeling into the interface.
-          </p>
-        </Prose>
-
-        <Subhead>A message from the manager to start the story</Subhead>
-        <Prose>
-          <p>
-            Before anything happens, a notification from your manager tells you to reach 50 sales over email by the end of the day.
-            The notification is there for storytelling, so visitors immediately understand what they&apos;re looking at and
-            whose shoes they&apos;re in.
-          </p>
-        </Prose>
-
-        <Subhead>SDK cards instead of a terminal</Subhead>
-        <Prose>
-          <p>
-            The original pitch had a scrolling terminal of live API logs. For people who aren&apos;t very technical,
-            that&apos;s noise. Short SDK cards say the same thing in a friendlier way: there&apos;s serious,
-            well-considered technology behind this that you can rely on.
-          </p>
-        </Prose>
-
-        <Subhead>A Gmail-style inbox to keep people in control</Subhead>
-        <Prose>
-          <p>
-            Showing the agent&apos;s work inside an inbox that looks like Gmail tells people their mailbox is still
-            theirs. The AI works inside a space they already understand, instead of off somewhere they can&apos;t see.
-          </p>
-        </Prose>
+        <ScreenCallouts
+          frame="wide"
+          ar={1440 / 1047}
+          subject="AgentMail demo"
+          steps={[
+            {
+              label: "Liquid glass",
+              src: img("view-user.jpg"),
+              title: "Liquid glass for a product on the frontier",
+              note: "Handing your outreach to AI is about as modern as email gets.",
+              zoom: { scale: 2.2, at: 0.376, x: 0.5 },
+              callouts: [{ y: 0.376, text: "The toggle and the banners carry that feeling into the interface" }],
+              boxes: [{ x: 0.376, y: 0.343, w: 0.248, h: 0.065 }],
+            },
+            {
+              label: "Manager",
+              src: img("view-user.jpg"),
+              title: "A message from the manager starts the story",
+              zoom: { scale: 2.2, at: 0.56, x: 0.5 },
+              callouts: [{ y: 0.56, text: "Visitors immediately understand whose shoes they’re in" }],
+              boxes: [{ x: 0.314, y: 0.536, w: 0.384, h: 0.048 }],
+            },
+            {
+              label: "SDK cards",
+              src: img("view-user.jpg"),
+              title: "SDK cards instead of a terminal",
+              note: "The original pitch had a scrolling terminal of live API logs. For people who aren’t very technical, that’s noise.",
+              zoom: { scale: 1.9, at: 0.78, x: 0.3 },
+              callouts: [{ y: 0.78, text: "Serious technology, said in a friendlier way" }],
+              boxes: [{ x: 0.198, y: 0.582, w: 0.158, h: 0.418 }],
+            },
+            {
+              label: "Inbox",
+              src: img("view-user.jpg"),
+              title: "A Gmail-style inbox keeps people in control",
+              zoom: { scale: 1.7, at: 0.76, x: 0.58 },
+              callouts: [{ y: 0.76, text: "The AI works inside a space they already understand" }],
+              boxes: [{ x: 0.364, y: 0.582, w: 0.44, h: 0.418 }],
+            },
+          ]}
+        />
       </Section>
 
       <Section id="build" title="The shipped frontend stayed close to the Figma">

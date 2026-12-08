@@ -11,11 +11,13 @@ import { atomikLight } from "./atomik-light";
 import { gentleNight } from "./gentle-night";
 import { headspaceResearch } from "./headspace-research";
 import { loopGrad } from "./loop-grad";
+import { rivet } from "./rivet";
 
 // In homepage order. Swap a blankCase(...) for the project's own file once it's written.
 export const caseStudies: CaseStudy[] = [
   loopOnboarding,
   featureDiscovery,
+  rivet,
   designMcp,
   mhacks,
   agentmail,

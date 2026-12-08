@@ -2,6 +2,7 @@ import { Section, Subhead, Prose, Table, Annotated, Funnel, Stats, Decision, Gal
 import ScreenStepper from "@/components/case/ScreenStepper";
 import Compare from "@/components/case/Compare";
 import Slideshow from "@/components/case/Slideshow";
+import ScreenCallouts from "@/components/case/ScreenCallouts";
 import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
@@ -313,7 +314,7 @@ function Body() {
           alt="Business information step prefilled from the registry"
           marks={[
             { x: 28.5, y: 22.5, note: "The applicant already confirmed these details from the registry, so they're told they won't be asked again." },
-            { x: 68.7, y: 87.6, note: "Only the gaps the registry couldn't fill are marked as required." },
+            { x: 69.5, y: 93, note: "Only the gaps the registry couldn't fill are marked as required." },
           ]}
         />
       </Section>
@@ -342,10 +343,44 @@ function Body() {
           caption="Before: the old contacts page. After: my redesign."
         />
         <Quote>In testing, this was one of the parts people understood best.</Quote>
-        <Gallery>
-          <Figure src={img("new-add-person.jpg")} alt="Edit related person modal with role descriptions" />
-          <Figure src={img("new-contacts-added.jpg")} alt="Contacts tree with a director added" />
-        </Gallery>
+        <ScreenCallouts
+          frame="wide"
+          ar={1383 / 868}
+          subject="Business contacts"
+          steps={[
+            {
+              label: "Your business",
+              src: img("new-contacts-tree.jpg"),
+              title: "The page draws the ownership structure",
+              note: "Your business sits at the top.",
+              zoom: { scale: 2.2, at: 0.52, x: 0.5 },
+              callouts: [{ y: 0.502, text: "People and related businesses branch off from here" }],
+              boxes: [{ x: 0.408, y: 0.458, w: 0.184, h: 0.088 }],
+            },
+            {
+              label: "Registry directors",
+              src: img("new-contacts-tree.jpg"),
+              title: "Directors are already waiting to be added",
+              zoom: { scale: 2.1, at: 0.76, x: 0.42 },
+              callouts: [{ y: 0.762, text: "Found in the registry while the applicant answered the eligibility questions" }],
+              boxes: [{ x: 0.279, y: 0.64, w: 0.218, h: 0.243 }],
+            },
+            {
+              label: "Related business",
+              src: img("new-contacts-tree.jpg"),
+              title: "A company can be an owner too",
+              note: "The old flow kept people and related businesses on separate pages.",
+              zoom: { scale: 2.2, at: 0.6, x: 0.6 },
+              callouts: [{ y: 0.606, text: "A parent company that is itself an owner goes here" }],
+              boxes: [{ x: 0.505, y: 0.57, w: 0.216, h: 0.072 }],
+            },
+            {
+              label: "Director added",
+              src: img("new-contacts-added.jpg"),
+              title: "The tree with a director added",
+            },
+          ]}
+        />
       </Section>
 
       <Section id="guardrails" title="Catching mistakes while people type">
@@ -356,10 +391,30 @@ function Body() {
             too: the page tells you exactly what to upload, and nothing at all if your answers already cover what&apos;s needed.
           </p>
         </Prose>
-        <Gallery>
-          <Figure src={img("new-tax-id-invalid.jpg")} alt="Inline error for an invalid CRA business number" />
-          <Figure src={img("new-documents.jpg")} alt="Documents step showing that no extra documents are needed" />
-        </Gallery>
+        <ScreenCallouts
+          frame="wide"
+          ar={1383 / 868}
+          subject="Application"
+          steps={[
+            {
+              label: "Business number",
+              src: img("new-tax-id-invalid.jpg"),
+              title: "The CRA business number is checked as you type",
+              zoom: { scale: 2, at: 0.42, x: 0.49 },
+              callouts: [{ y: 0.415, text: "Nine digits and a valid checksum" }],
+              boxes: [{ x: 0.278, y: 0.347, w: 0.415, h: 0.135 }],
+            },
+            {
+              label: "Documents",
+              src: img("new-documents.jpg"),
+              title: "Documents are screened too",
+              note: "The page tells you exactly what to upload.",
+              zoom: { scale: 1.8, at: 0.64, x: 0.5 },
+              callouts: [{ y: 0.664, text: "Nothing at all if your answers already cover what’s needed" }],
+              boxes: [{ x: 0.278, y: 0.615, w: 0.445, h: 0.097 }],
+            },
+          ]}
+        />
       </Section>
 
       <Section id="waiting-room" title="Turning the review wait into a head start">
@@ -381,19 +436,48 @@ function Body() {
             clearer.
           </p>
         </Prose>
-        <Gallery>
-          <Figure src={img("new-waitroom.jpg")} alt="Waiting room with application status and required actions" />
-          <Figure src={img("new-waitroom-tasks.jpg")} alt="Optional tasks to speed up onboarding and identity verification status" />
-        </Gallery>
+        <ScreenCallouts
+          frame="wide"
+          ar={1383 / 868}
+          subject="Waiting room"
+          steps={[
+            {
+              label: "Status",
+              src: img("new-waitroom.jpg"),
+              title: "The waiting room shows where the application is",
+              zoom: { scale: 1.7, at: 0.36, x: 0.5 },
+              callouts: [{ y: 0.346, text: "Most of the fintechs I looked at leave the review period blank" }],
+              boxes: [{ x: 0.255, y: 0.297, w: 0.489, h: 0.098 }],
+            },
+            {
+              label: "Required steps",
+              src: img("new-waitroom.jpg"),
+              title: "Required steps come first",
+              note: "A lot of applicants submitted without finishing their identity verification and never came back.",
+              zoom: { scale: 1.5, at: 0.68, x: 0.5 },
+              callouts: [{ y: 0.686, text: "What the review is waiting on" }],
+              boxes: [{ x: 0.255, y: 0.496, w: 0.489, h: 0.38 }],
+            },
+            {
+              label: "Head start",
+              src: img("new-waitroom-tasks.jpg"),
+              title: "Optional tasks give a head start",
+              note: "The moment they’re approved, they can go straight into the dashboard.",
+              zoom: { scale: 1.6, at: 0.66, x: 0.5 },
+              callouts: [{ y: 0.666, text: "Scheduling a first deposit links their bank account" }],
+              boxes: [{ x: 0.257, y: 0.572, w: 0.487, h: 0.188 }],
+            },
+          ]}
+        />
       </Section>
 
-      <Section id="testing" title="Fifteen people trying to break the prototype">
+      <Section id="testing" title="About fifteen people trying to break the prototype">
         <Prose>
           <p>The design was tested in three ways:</p>
           <ul>
             <li>I sat with people from the growth and risk teams as they went through the new flow for the first time.</li>
             <li>We ran a make-and-break session where around 15 people across the company tried to break the prototype or find flaws.</li>
-            <li>Select clients tried the flow, alongside internal stakeholders. That&apos;s where the 23-to-9-minute number comes from.</li>
+            <li>Around 20 people, select clients alongside internal stakeholders, tried the flow. That&apos;s where the 23-to-9-minute number comes from.</li>
           </ul>
           <p>
             The make-and-break session surfaced a lot of friction I hadn&apos;t accounted for.
@@ -430,11 +514,11 @@ function Body() {
         />
       </Section>
 
-      <Section id="status" title="Approved, and shipping in Q4">
+      <Section id="status" title="Approved and shipped">
         <Prose>
           <p>
-            The design was approved for build and is set to ship to production in Q4 2026. There&apos;s no
-            production data yet; the timing numbers come from testing with stakeholders and select clients.
+            The design was approved for build and has shipped to production. The timing numbers come from testing
+            with stakeholders and select clients.
           </p>
         </Prose>
       </Section>
@@ -485,7 +569,7 @@ const rundown: Rundown = {
       ),
     },
     {
-      text: "In testing, the time to apply fell from 23 minutes to 9. The design was approved and ships in Q4 2026.",
+      text: "In testing, the time to apply fell from 23 minutes to 9. The design was approved and has shipped.",
       visual: (
         <>
           <Stats
@@ -511,7 +595,8 @@ export const loopOnboarding: CaseStudy = {
     concept: "Bring clarity and trust to opening a fintech account through a redesigned flow and a UX refresh.",
     role: ["Sole Product Designer"],
     duration: ["8 weeks", "Summer 2026"],
-    scope: ["End-to-end flow", "Conditional logic", "UX copy", "Prototyping"],
+    scope: [],
+    status: ["Shipped"],
     tools: ["Claude Code", "Figma", "MCP", "Vercel"],
     link: { label: "Open the prototype", href: PROTOTYPE },
     sections,

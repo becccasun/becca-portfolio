@@ -268,3 +268,101 @@
 .posterGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-16); }
 .posterGrid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-8); }
 @media (max-width: 720px) { .posterGrid { grid-template-columns: repeat(2, 1fr); gap: var(--space-10); } }
+
+/* Screen callouts: a phone on a dark stage, zoomed to one part of a screen, with lines out to notes */
+.calloutStage {
+  --h: 78cqh;
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: size;
+  border-radius: var(--radius-12); background: var(--ink); color: var(--on-dark);
+}
+.calloutHead {
+  position: absolute; left: 7.5cqw; top: 9cqh; width: 21cqw; display: flex; flex-direction: column; gap: var(--space-10);
+  opacity: 0; transition: opacity var(--dur-fast);
+}
+.calloutTitle { font-size: var(--fs-20); line-height: 1.25; font-weight: 500; letter-spacing: -0.2px; }
+.calloutNote { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--on-dark-muted); }
+.phone {
+  position: absolute; left: 50%; top: 50%; height: var(--h); aspect-ratio: var(--ar);
+  border-radius: 3.4cqh; overflow: hidden; background: var(--white);
+  box-shadow: 0 0 0 0.9cqh var(--black), 0 0 0 calc(0.9cqh + 1px) var(--white-a50);
+  transform-origin: 50% 0;
+  transform: translate(-50%, calc(var(--f) * var(--s) * -100%)) scale(var(--s));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.phone img, .viewportInner img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-base); }
+.phone img.phoneOn, .viewportInner img.phoneOn { opacity: 1; }
+.phoneBox {
+  position: absolute; border: 0.35cqh solid var(--danger); border-radius: 1cqh;
+  opacity: 0; transition: opacity var(--dur-fast);
+}
+.callout {
+  position: absolute; display: flex; align-items: center;
+  left: calc(50cqw + var(--h) * var(--ar) * var(--s) / 2 + 0.9cqh * var(--s));
+  top: calc(50cqh + (var(--y) - var(--f)) * var(--h) * var(--s));
+  translate: -5px -50%;
+  font-size: var(--fs-13); line-height: var(--lh-13);
+  opacity: 0; transition: opacity var(--dur-fast);
+}
+.callout span { max-width: 17cqw; padding-left: var(--space-10); }
+.calloutDot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 2px var(--white); }
+.calloutLine { flex: none; width: 4cqw; height: 1px; background: var(--white-a50); }
+.calloutHead.calloutOn, .phoneBox.calloutOn, .callout.calloutOn { opacity: 1; transition: opacity var(--dur-base) 0.45s; }
+/* wide frame: a window on the right that a desktop screenshot pans and zooms inside, notes on the left */
+.calloutStage[data-frame="wide"] { --vl: 33cqw; --vw: 59cqw; --vh: calc(var(--vw) / var(--ar)); }
+.viewport {
+  position: absolute; left: var(--vl); top: calc(50cqh - var(--vh) / 2); width: var(--vw); height: var(--vh);
+  overflow: hidden; border-radius: 1.4cqh; background: var(--white); box-shadow: 0 0 0 1px var(--white-a50);
+}
+.viewportInner {
+  position: absolute; inset: 0; transform-origin: 0 0;
+  transform: translate(calc((0.5 - var(--fx) * var(--s)) * 100%), calc((0.5 - var(--f) * var(--s)) * 100%)) scale(var(--s));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.viewportInner .phoneBox { border-width: calc(0.45cqh / var(--s)); border-radius: calc(1cqh / var(--s)); }
+[data-frame="wide"] .calloutHead { top: 7cqh; }
+[data-frame="wide"] .callout {
+  left: 7.5cqw; width: calc(var(--vl) - 7.5cqw); flex-direction: row-reverse; translate: 5px -50%;
+  top: calc(50cqh + (var(--y) - var(--f)) * var(--vh) * var(--s));
+}
+[data-frame="wide"] .callout span { flex: 1; max-width: none; padding: 0 var(--space-10) 0 0; }
+[data-frame="wide"] .calloutLine { width: 3cqw; }
+.calloutZone { position: absolute; top: 0; bottom: 0; width: 50%; display: flex; align-items: center; padding: 0 1.6cqw; cursor: pointer; }
+.calloutPrev { left: 0; justify-content: flex-start; }
+.calloutNext { right: 0; justify-content: flex-end; }
+.calloutZone span {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--white-a12); color: var(--on-dark); font-size: var(--fs-16);
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.calloutZone:hover span, .calloutZone:focus-visible span { background: var(--white); color: var(--ink); }
+.calloutZone:focus-visible { outline: none; }
+/* the stage already shows these words; this copy is for screen readers until the stage gets too narrow to hold them */
+.calloutLegend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.calloutLegendNote { margin-top: var(--space-6); font-size: var(--fs-15); line-height: var(--lh-15); color: var(--muted); }
+.calloutLegend ul { margin-top: var(--space-10); padding-left: var(--space-16); font-size: var(--fs-15); line-height: var(--lh-15); display: flex; flex-direction: column; gap: var(--space-6); }
+
+@media (max-width: 720px) {
+  .calloutStage { aspect-ratio: 4 / 5; --h: 80cqh; }
+  .calloutHead, .callout { display: none; }
+  .calloutZone span { width: 32px; height: 32px; }
+  .calloutStage[data-frame="wide"] { aspect-ratio: 4 / 3; --vl: 4cqw; --vw: 92cqw; }
+  .calloutLegend { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin-top: var(--space-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone, .phone img, .viewportInner, .viewportInner img { transition: none; }
+}
+
+/* Affinity board: a theme on the left, the notes sorted under that theme on the right */
+.board { border-top: 1px solid var(--line); }
+.boardRow { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-24); padding: var(--space-20) 0; border-bottom: 1px solid var(--line); }
+.boardTheme h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 500; color: var(--ink); }
+.boardTheme p { margin-top: var(--space-6); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.boardNotes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-12); align-items: start; }
+.boardNotes li { display: flex; flex-direction: column; gap: var(--space-10); padding: var(--space-12); border-radius: var(--radius-2); background: var(--paper-sticky); color: var(--sticky-ink); box-shadow: var(--shadow-slip); }
+.boardNotes blockquote { font-size: var(--fs-13); line-height: var(--lh-13); }
+.boardNotes span { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 500; }
+@media (max-width: 720px) {
+  .boardRow { grid-template-columns: 1fr; gap: var(--space-12); }
+}
+.boardMore { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-12); padding: var(--space-8) var(--space-12); border-radius: var(--radius-8); box-shadow: var(--shadow-rim-inset); font-size: var(--fs-14); color: var(--ink); }
+.boardMore:hover { background: var(--panel); }

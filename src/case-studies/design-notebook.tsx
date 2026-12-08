@@ -1,5 +1,6 @@
 import { Section, Prose, Stats, Figure, Quote } from "@/components/case/blocks";
 import ScaledEmbed from "@/components/case/ScaledEmbed";
+import ScreenCallouts from "@/components/case/ScreenCallouts";
 import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
@@ -111,6 +112,38 @@ function Body() {
             other printed work.
           </p>
         </Prose>
+        <ScreenCallouts
+          frame="wide"
+          ar={1440 / 900}
+          subject="Library reader"
+          steps={[
+            { label: "Reader", src: img("reader.jpg"), title: "Map the Mind, open at the contents" },
+            {
+              label: "Tools",
+              src: img("reader.jpg"),
+              title: "Four tools, each on one key",
+              zoom: { scale: 2.6, at: 0.1, x: 0.83 },
+              callouts: [{ y: 0.062, text: "C for contents, S for search, T for a magnifier, F for full screen" }],
+              boxes: [{ x: 0.688, y: 0.042, w: 0.29, h: 0.04 }],
+            },
+            {
+              label: "Place",
+              src: img("reader.jpg"),
+              title: "The footer says where the reader is",
+              zoom: { scale: 2.6, at: 0.9, x: 0.5 },
+              callouts: [{ y: 0.967, text: "The section name, then the pages out of 106" }],
+              boxes: [{ x: 0.408, y: 0.947, w: 0.184, h: 0.04 }],
+            },
+            {
+              label: "Next book",
+              src: img("reader.jpg"),
+              title: "The next volume is one key away",
+              zoom: { scale: 2.6, at: 0.9, x: 0.9 },
+              callouts: [{ y: 0.955, text: "E opens Agree to Disagree" }],
+              boxes: [{ x: 0.916, y: 0.928, w: 0.072, h: 0.054 }],
+            },
+          ]}
+        />
         <ScaledEmbed src={`${LIBRARY}library/map-the-mind`} title="Map the Mind in the library" poster={img("map-cover.png")} />
       </Section>
 
@@ -121,6 +154,11 @@ function Body() {
             wrote in the afterword. Design is in constant dialogue with existing voices, precedents and positions,
             and given the same constraints two designers arrive at very different answers. Wherever a disagreement
             showed up during that year, I found a chance to question an assumption and reframe the problem.
+          </p>
+          <p>
+            <strong>What I want to look into next.</strong> The printed book holds a year of work in one fixed order, and
+            the library site lets a reader search and jump. What does a reader take from the paper version that the
+            screen version loses, and what does the screen add?
           </p>
         </Prose>
         <Figure src={img("agree-afterword.jpg")} alt="The afterword of Agree to Disagree, signed" wide />

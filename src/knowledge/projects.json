@@ -18,10 +18,18 @@
   {
     "slug": "embedder",
     "title": "Embedder",
-    "subtitle": "A hardware-aware AI coding tool that nobody could tell was hardware-aware. Twenty usability sessions on why, and seven recommendations to fix it.",
-    "year": "Spring 2026",
+    "subtitle": "A hardware-aware AI coding tool that nobody could tell was hardware-aware. Twenty-three research sessions on why, and seven recommendations to fix it.",
+    "year": "Winter 2026",
     "role": "UX research & product definition",
     "cover": "/knowledge/embedder.svg"
+  },
+  {
+    "slug": "loop",
+    "title": "Loop design system & AI design agent",
+    "subtitle": "Loop shipped components in code with no design file behind them. One project rebuilt the system out of that code; the other taught an agent to design against it.",
+    "year": "2026",
+    "role": "Design systems & design engineering",
+    "cover": "/knowledge/loop.png"
   },
   {
     "slug": "loop-careers",
@@ -64,20 +72,20 @@
     "cover": "/knowledge/loop-onboarding.png"
   },
   {
-    "slug": "loop",
-    "title": "Loop design system & AI design agent",
-    "subtitle": "Loop shipped components in code with no design file behind them. One project rebuilt the system out of that code; the other taught an agent to design against it.",
-    "year": "2026",
-    "role": "Design systems & design engineering",
-    "cover": "/knowledge/loop.png"
-  },
-  {
     "slug": "mhacks",
     "title": "MHacks 2026",
     "subtitle": "Michigan's flagship hackathon needed an identity that felt alive, so the site became a garden you can click around in.",
     "year": "2026",
     "role": "Design Chair",
     "cover": "/knowledge/mhacks.jpg"
+  },
+  {
+    "slug": "rivet",
+    "title": "Rivet",
+    "subtitle": "A hackathon-winning app that turns a sentence or a photo into a robot a beginner can build.",
+    "year": "Fall 2026",
+    "role": "Product design and frontend",
+    "cover": "/knowledge/rivet.jpg"
   },
   {
     "slug": "sentinel",

@@ -4,6 +4,7 @@ import Slideshow from "@/components/case/Slideshow";
 import TokenLayers from "@/components/case/TokenLayers";
 import FontCompare from "@/components/case/FontCompare";
 import LoopSteps from "@/components/case/LoopSteps";
+import ScreenCallouts from "@/components/case/ScreenCallouts";
 import type { CaseStudy, Rundown } from "./types";
 import { withBase } from "@/lib/base";
 
@@ -60,7 +61,7 @@ function Body() {
         {finished}
         <Stats
           items={[
-            { value: "5 days → 1", label: "To design a feature or UX overhaul" },
+            { value: "5 days → 1", label: "To design a feature or UX overhaul, as one team reported" },
             { value: "55", label: "People with access to the MCP" },
             { value: "20–30", label: "Regular users across teams" },
             { value: "15", label: "Focused skills" },
@@ -163,7 +164,31 @@ function Body() {
         <Compare before={img("cards-light-old.jpg")} after={img("cards-light-new.jpg")} ratio="2000 / 932" caption="Before: the old product. After: my Evergreen refresh." />
         <Compare before={img("cards-dark-old.jpg")} after={img("cards-dark-new.jpg")} ratio="2000 / 940" caption="Before: the old product. After: my Evergreen refresh." />
         <Compare before={img("approvals-dark-old.jpg")} after={img("approvals-dark-new.jpg")} ratio="2000 / 931" caption="Before: the old product. After: my Evergreen refresh." />
-        <Figure src={img("figma-buttons.jpg")} alt="The Evergreen button set in Figma" wide />
+        <ScreenCallouts
+          frame="wide"
+          ar={2000 / 896}
+          subject="Evergreen button set"
+          steps={[
+            { label: "Button set", src: img("figma-buttons.jpg"), title: "The Evergreen button set" },
+            {
+              label: "One accent",
+              src: img("figma-buttons.jpg"),
+              title: "Loop green became the one accent",
+              zoom: { scale: 2.4, at: 0.2, x: 0.2 },
+              callouts: [{ y: 0.17, text: "#045B3F" }],
+              boxes: [{ x: 0.054, y: 0.07, w: 0.042, h: 0.2 }],
+            },
+            {
+              label: "White",
+              src: img("figma-buttons.jpg"),
+              title: "Secondary buttons and filters became white",
+              note: "The lilac and light blue had to go.",
+              zoom: { scale: 2.4, at: 0.2, x: 0.2 },
+              callouts: [{ y: 0.17, text: "Users had told us they preferred simple, clean interfaces" }],
+              boxes: [{ x: 0.147, y: 0.07, w: 0.042, h: 0.2 }],
+            },
+          ]}
+        />
       </Section>
 
       <Section id="type" title="A typeface that's clean enough for finance, with some personality">
@@ -366,9 +391,11 @@ function Body() {
             <li>Since I left, people have kept using the MCP, including for LinkedIn posts.</li>
           </ul>
           <p>
-            55 people have access, and around 20 to 30 use the skills regularly across teams. Work that used to take the
-            engineering team five days to design, like a new feature or a UX overhaul, now takes one. The onboarding
-            redesign was built on the system too, and ships in Q4.
+            55 people have access, and around 20 to 30 use the skills regularly across teams. One project team told me
+            that design work that used to take them around five days, like a new feature or a UX overhaul, now takes
+            one day for a task of similar scope. That figure is their own account and covers the design work only.
+            Development takes the same time as before. The onboarding
+            redesign was built on the system too, and has shipped.
           </p>
           <p>
             The MCP also turned into a diagnostic for the system itself. Missing components, missing typography and
@@ -420,12 +447,12 @@ const rundown: Rundown = {
       ),
     },
     {
-      text: "55 people have access and 20 to 30 use the skills regularly. Designing a feature or UX overhaul went from five days to one.",
+      text: "55 people have access and 20 to 30 use the skills regularly. One team reported that designing a feature or UX overhaul went from five days to one.",
       visual: (
         <>
           <Stats
             items={[
-              { value: "5 days → 1", label: "To design a feature or UX overhaul" },
+              { value: "5 days → 1", label: "To design a feature or UX overhaul, as one team reported" },
               { value: "55", label: "People with access to the MCP" },
               { value: "20–30", label: "Regular users across teams" },
               { value: "15", label: "Focused skills" },

@@ -25,7 +25,7 @@ function Body() {
         <Prose>
           <p>
             Atomik Light is a snail mail club: people subscribe, and once a month an envelope arrives in their
-            mailbox. I started the club in July 2026, and I paint, write and design every issue myself. Each month I paint an original in
+            mailbox. Two issues went out. I started the club in July 2026, and I paint, write and design every issue myself. Each month I paint an original in
             oil on canvas, print the painting as a postcard, and write a letter to go with the card.
           </p>
           <p>
@@ -135,12 +135,14 @@ function Body() {
         </Prose>
       </Section>
 
-      <Section id="standing" title="Two issues mailed, and a non-profit plan announced">
+      <Section id="standing" title="Two issues mailed, then a pause">
         <Prose>
           <p>
             The July and August 2026 issues were painted, printed and mailed. The subscriber count above is from the
-            end of July and is the only number I have published. The non-profit plan was announced in August 2026 as
-            something I was preparing, and was not yet set up when I wrote about the plan.
+            end of July and is the only number I have published. The club paused in August. I still paint a postcard every
+            month.
+            The non-profit plan was announced in August 2026 as something I was preparing, and was not yet set up
+            when I wrote about the plan.
           </p>
         </Prose>
       </Section>
@@ -155,6 +157,11 @@ function Body() {
           <p>
             <strong>Marketing the club online changed what I was thinking about.</strong> One month of chasing attention
             was enough to pull my thinking away from the paintings and the people receiving them.
+          </p>
+          <p>
+            <strong>What I want to look into next.</strong> The NFC sticker tied a painted postcard to something on a phone.
+            What can a physical object carry that a screen cannot, and how much can I add digitally before the
+            envelope stops feeling analog?
           </p>
         </Prose>
       </Section>
@@ -173,7 +180,7 @@ const rundown: Rundown = {
       visual: <Figure src={img("august-letter.jpg")} alt="The August 2026 letter" wide />,
     },
     {
-      text: "After one month I stopped marketing online, and announced plans to turn the club into a non-profit for arts education.",
+      text: "After one month I stopped marketing online, and announced plans to turn the club into a non-profit for arts education. Two issues were mailed before the club paused in August, and I still paint a postcard every month.",
       visual: (
         <Stats
           items={[
@@ -194,7 +201,7 @@ export const atomikLight: CaseStudy = {
     cover: img("studio.jpg"),
     concept: "Offer a busy person an analog moment of inspiration: an oil painting, a letter and a prompt, sent by mail once a month.",
     role: ["Painter", "Writer", "Designer"],
-    duration: ["Started July 2026", "One issue a month"],
+    duration: ["July to August 2026", "Two monthly issues"],
     scope: ["Oil painting", "Letter writing", "Print", "Packaging"],
     tools: ["Oil on canvas", "Vinyl stickers", "NFC chips"],
     sections,

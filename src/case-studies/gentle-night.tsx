@@ -28,7 +28,10 @@ function Body() {
             between life and death while their life plays back in front of them.
           </p>
           <p>
-            We were a team of three: Max McCumber, Haylee Luft and me.
+            We were a team of three: Max McCumber, Haylee Luft and me. I came up with the concept: a black and white
+            film, with childhood and life memories as the source for the architecture inside the space. I also
+            directed the look of the boards and edited the renders in Twinmotion, a rendering program. My teammates
+            modelled the spaces in CAD, the software architects draw and model in.
           </p>
         </Prose>
         <Figure src={img("aerial.jpg")} alt="A black and white render of city blocks around a small circular plaza, seen from above, with a field of small arches beyond" wide />
@@ -118,6 +121,11 @@ function Body() {
             across fourteen pages of &ldquo;Agree to Disagree&rdquo;, the second volume of my design notebook, with
             each render given a full page.
           </p>
+          <p>
+            <strong>What I want to look into next.</strong> The concept was a black and white film, and the entry
+            tells the story in still renders and text. How would the same space read as a moving film, or as a
+            room a person can walk through?
+          </p>
         </Prose>
       </Section>
     </>
@@ -143,7 +151,7 @@ export const gentleNight: CaseStudy = {
     title: "Into that Gentle Night",
     cover: img("aerial.jpg"),
     concept: "Sensory nostalgia as a response to modern uncertainty, drawn as a city that exists inside one person's memory.",
-    role: ["Team of Three"],
+    role: ["Concept", "Creative Direction", "Render Editing"],
     duration: ["2025"],
     scope: ["Two A3 competition boards"],
     outcome: ["Submitted to Schrödinger's Room"],

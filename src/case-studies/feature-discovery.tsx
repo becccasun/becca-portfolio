@@ -60,16 +60,16 @@ function Body() {
             board. Think Cursor, but for firmware.
           </p>
           <p>
-            In Winter 2026 I led a six-person research team through Atlas Digital, a consulting group at the University
+            In Winter 2026 I was one of two project managers and lead UX researchers on a six-person research team at Atlas Digital, a consulting group at the University
             of Michigan, working with Embedder&apos;s CEO, Ethan Gibbs, and their head of product. Over ten weeks we ran
-            23 hour-long usability interviews, a heuristic evaluation and a competitor analysis, then handed over seven
+            23 hour-long sessions (8 interviews and 15 usability tests), a heuristic evaluation and a competitor analysis, then handed over seven
             design recommendations backed by coded data.
           </p>
         </Prose>
         <Figure src={img("console-running.jpg")} alt="Embedder in VS Code: the chat on the left and the Embedder Console streaming serial output" caption="Embedder's product at the time of the study. Not my design." wide />
         <Stats
           items={[
-            { value: "23", label: "Hour-long usability interviews" },
+            { value: "23", label: "Hour-long sessions: 8 interviews, 15 usability tests" },
             { value: "30%", label: "Ran Embedder on the first try" },
             { value: "73%", label: "Misread the console's purpose" },
             { value: "7", label: "Design recommendations" },
@@ -106,7 +106,7 @@ function Body() {
           <p>
             After 10 to 15 interviews, the answers started to overlap. Rather than chase the 50 to 100 number in the
             brief, we put the time into depth. Each session ran about an hour and started with the participant&apos;s
-            own projects and tools before moving into think-aloud tasks. We finished with 23 interviews, mostly
+            own projects and tools before moving into think-aloud tasks. We finished with 23 sessions, 8 interviews and 15 usability tests, mostly
             computer engineering and computer science students, with about a fifth of them working engineers.
           </p>
         </Prose>
@@ -156,7 +156,7 @@ function Body() {
             shows serial output from the board, but some people tried to chat in the console and others closed the panel as clutter.
           </p>
         </Prose>
-        <Quote by="P10">I think &lsquo;Embedder Monitor&rsquo; is a bit misleading. At first, I wasn&apos;t sure what it was and even thought it might be the main interface.</Quote>
+        <Quote by="P10">I think [the Embedder Console] is a bit misleading. At first, I wasn&apos;t sure what it was and even thought it might be the main interface.</Quote>
 
         <Subhead>The best features stayed hidden</Subhead>
         <Prose>
@@ -322,12 +322,12 @@ const rundown: Rundown = {
       visual: <Figure src={img("console-running.jpg")} alt="Embedder in VS Code: the chat on the left and the Embedder Console streaming serial output" caption="Embedder's product at the time of the study. Not my design." wide />,
     },
     {
-      text: "I led a six-person team through 23 hour-long usability interviews, a heuristic evaluation and a competitor analysis. Only 30% of participants got Embedder running on the first try, and 73% misread what the console was for.",
+      text: "As one of two project managers and lead UX researchers, I took a six-person team through 23 hour-long sessions (8 interviews and 15 usability tests), a heuristic evaluation and a competitor analysis. Only 30% of participants got Embedder running on the first try, and 73% misread what the console was for.",
       visual: (
         <>
           <Stats
             items={[
-              { value: "23", label: "Hour-long usability interviews" },
+              { value: "23", label: "Hour-long sessions: 8 interviews, 15 usability tests" },
               { value: "30%", label: "Ran Embedder on the first try" },
               { value: "73%", label: "Misread the console's purpose" },
               { value: "7", label: "Design recommendations" },
@@ -352,7 +352,7 @@ export const featureDiscovery: CaseStudy = {
     coverFit: "contain",
     coverBg: "#000",
     concept: "Embedder has to get firmware engineers through the first five minutes before they can see the best features.",
-    role: ["Lead User Researcher", "Project Manager"],
+    role: ["Lead UX Researcher", "Project Manager"],
     duration: ["10 weeks", "Winter 2026"],
     scope: ["Usability testing", "Heuristic evaluation", "Competitor analysis", "Design recommendations"],
     tools: ["Zoom", "Google Sheets", "Figma"],
