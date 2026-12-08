@@ -13,13 +13,14 @@ import { headspaceResearch } from "./headspace-research";
 import { loopGrad } from "./loop-grad";
 import { rivet } from "./rivet";
 
-// In homepage order. Swap a blankCase(...) for the project's own file once it's written.
+// In previous and next order: the homepage grid first, then the two older projects under "More work".
+// Horizon goes after designMcp and Sentinel after mhacks once those case studies are written.
 export const caseStudies: CaseStudy[] = [
   loopOnboarding,
-  featureDiscovery,
-  rivet,
   designMcp,
+  rivet,
   mhacks,
+  featureDiscovery,
   agentmail,
 ];
 

@@ -242,7 +242,7 @@ const rundown: Rundown = {
 export const mhacks: CaseStudy = {
   meta: {
     slug: "mhacks",
-    title: "MHacks Design Suite",
+    title: "MHacks 2026 brand and site",
     cover: img("banner.jpg"),
     concept: "Give Michigan's hackathon one visual language, flowers rendered through technology, that carried from the first poster to the final check.",
     role: ["Design Chair"],

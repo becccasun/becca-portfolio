@@ -467,7 +467,7 @@ const rundown: Rundown = {
 export const designMcp: CaseStudy = {
   meta: {
     slug: "design-mcp",
-    title: "Design MCP + Agentic Design System",
+    title: "Loop design system and MCP",
     cover: img("cover-fit.jpg?v=3"),
     coverFit: "contain",
     coverBg: "#a9d3bf",
