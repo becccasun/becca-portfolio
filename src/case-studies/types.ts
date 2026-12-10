@@ -12,6 +12,11 @@ export type CaseMeta = {
   coverBg?: string;
   /** a banner drawn at this width / height: the cover takes the banner's shape so the whole picture shows */
   coverRatio?: string;
+  /** keeps the cover picture below the header's frosted strip: the picture starts under the nav and crops from the bottom */
+  /** pass a number to set how far down the picture starts, in px (default 96); a smaller value lets the top fade a little */
+  coverClear?: boolean | number;
+  /** which part of a cropped cover stays in view, as a CSS object-position, e.g. "center 30%" */
+  coverPosition?: string;
   concept?: string;
   role: string[];
   duration: string[];

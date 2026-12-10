@@ -52,9 +52,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <div
           className={s.cover}
           data-banner={meta.coverRatio ? "" : undefined}
-          style={{ background: meta.coverBg, aspectRatio: meta.coverRatio }}
+          data-clear={meta.coverClear ? "" : undefined}
+          style={{ background: meta.coverBg, aspectRatio: meta.coverRatio, ...(typeof meta.coverClear === "number" ? { "--cover-clear": `${meta.coverClear}px` } : {}) } as React.CSSProperties}
         >
-          {meta.cover ? <img src={meta.cover} alt="" style={meta.coverFit ? { objectFit: meta.coverFit } : undefined} /> : "Cover image"}
+          {meta.cover ? <img src={meta.cover} alt="" style={{ objectFit: meta.coverFit, objectPosition: meta.coverPosition }} /> : "Cover image"}
         </div>
 
         <CaseViews

@@ -12,6 +12,7 @@ import { gentleNight } from "./gentle-night";
 import { headspaceResearch } from "./headspace-research";
 import { loopGrad } from "./loop-grad";
 import { rivet } from "./rivet";
+import { meowbot } from "./meowbot";
 
 // In homepage order. Swap a blankCase(...) for the project's own file once it's written.
 export const caseStudies: CaseStudy[] = [
@@ -24,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 // Shared by direct link only: never listed on the homepage, in the nav, the chat or next/prev links.
-export const unlistedCases: CaseStudy[] = [familyArchive, mhacksWebsite, designNotebook, atomikLight, gentleNight, headspaceResearch, loopGrad];
+export const unlistedCases: CaseStudy[] = [familyArchive, mhacksWebsite, designNotebook, atomikLight, gentleNight, headspaceResearch, loopGrad, meowbot];
 
 export const isUnlisted = (slug: string) => unlistedCases.some((c) => c.meta.slug === slug);
 

@@ -16,7 +16,7 @@ const finished = (
     ratio="2000 / 932"
     slides={[
       { label: "Refreshed product", src: img("cards-light-new.jpg"), ar: 2000 / 932, bg: "rgb(255, 255, 255)" },
-      { label: "Button set", src: img("figma-buttons.jpg"), ar: 2000 / 896, bg: "rgb(255, 255, 255)" },
+      { label: "Button set", src: img("figma-buttons-crop.jpg"), ar: 1120 / 645, bg: "rgb(250, 250, 250)" },
       { label: "Built with a skill", src: img("proto-usd-savings.jpg"), ar: 1909 / 867, bg: "rgb(255, 255, 255)" },
     ]}
   />
@@ -166,26 +166,26 @@ function Body() {
         <Compare before={img("approvals-dark-old.jpg")} after={img("approvals-dark-new.jpg")} ratio="2000 / 931" caption="Before: the old product. After: my Evergreen refresh." />
         <ScreenCallouts
           frame="wide"
-          ar={2000 / 896}
+          ar={1120 / 645}
           subject="Evergreen button set"
           steps={[
-            { label: "Button set", src: img("figma-buttons.jpg"), title: "The Evergreen button set" },
+            { label: "Button set", src: img("figma-buttons-crop.jpg"), title: "The Evergreen button set" },
             {
               label: "One accent",
-              src: img("figma-buttons.jpg"),
+              src: img("figma-buttons-crop.jpg"),
               title: "Loop green became the one accent",
-              zoom: { scale: 2.4, at: 0.2, x: 0.2 },
-              callouts: [{ y: 0.17, text: "#045B3F" }],
-              boxes: [{ x: 0.054, y: 0.07, w: 0.042, h: 0.2 }],
+              zoom: { scale: 2, at: 0.21, x: 0.25 },
+              callouts: [{ y: 0.21, text: "#045B3F" }],
+              boxes: [{ x: 0.043, y: 0.069, w: 0.075, h: 0.278 }],
             },
             {
               label: "White",
-              src: img("figma-buttons.jpg"),
+              src: img("figma-buttons-crop.jpg"),
               title: "Secondary buttons and filters became white",
               note: "The lilac and light blue had to go.",
-              zoom: { scale: 2.4, at: 0.2, x: 0.2 },
-              callouts: [{ y: 0.17, text: "Users had told us they preferred simple, clean interfaces" }],
-              boxes: [{ x: 0.147, y: 0.07, w: 0.042, h: 0.2 }],
+              zoom: { scale: 2, at: 0.21, x: 0.25 },
+              callouts: [{ y: 0.21, text: "Users had told us they preferred simple, clean interfaces" }],
+              boxes: [{ x: 0.209, y: 0.069, w: 0.075, h: 0.278 }],
             },
           ]}
         />
@@ -468,9 +468,9 @@ export const designMcp: CaseStudy = {
   meta: {
     slug: "design-mcp",
     title: "Design MCP + Agentic Design System",
-    cover: img("cover-fit.jpg?v=3"),
-    coverFit: "contain",
+    cover: img("header.jpg"),
     coverBg: "#a9d3bf",
+    coverClear: 48,
     concept: "A design system only helps the people who can reach the system, so I built the layer that brings Loop's system into the tools the whole company already works in.",
     role: ["Product Designer", "Design Systems"],
     duration: ["2 months", "Summer 2026"],

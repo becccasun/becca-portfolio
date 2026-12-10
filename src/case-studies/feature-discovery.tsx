@@ -348,8 +348,8 @@ export const featureDiscovery: CaseStudy = {
   meta: {
     slug: "feature-discovery",
     title: "Feature Discovery UX Research",
-    cover: img("cover.png"),
-    coverFit: "contain",
+    cover: img("header.jpg"),
+    coverClear: true,
     coverBg: "#000",
     concept: "Embedder has to get firmware engineers through the first five minutes before they can see the best features.",
     role: ["Lead UX Researcher", "Project Manager"],

@@ -276,8 +276,8 @@ export const agentmail: CaseStudy = {
   meta: {
     slug: "agentmail",
     title: "AgentMail Product Demo",
-    cover: img("cover.png"),
-    coverFit: "contain",
+    cover: img("header.jpg"),
+    coverClear: true,
     coverBg: "rgb(236, 236, 236)",
     concept: "Make an AI email agent feel familiar enough that busy, non-technical people would trust the agent with their inbox.",
     role: ["Product Designer", "UI/UX"],

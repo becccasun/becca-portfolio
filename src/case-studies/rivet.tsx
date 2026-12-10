@@ -213,7 +213,9 @@ export const rivet: CaseStudy = {
   meta: {
     slug: "rivet",
     title: "Rivet",
-    cover: img("landing-dark.jpg"),
+    cover: img("header.jpg"),
+    coverBg: "rgb(14, 14, 16)",
+    coverClear: 48,
     concept: "Let someone with no hardware experience go from an idea to a robot they can buy parts for and assemble.",
     role: ["Product Designer", "Frontend Developer"],
     duration: ["2 days", "October 2026"],

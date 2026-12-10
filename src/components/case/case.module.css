@@ -11,6 +11,11 @@
 /* a banner cover keeps its own shape; on a narrow screen it stops shrinking and crops from the bottom edge */
 .cover[data-banner] { height: auto; min-height: 200px; }
 .cover[data-banner] img { object-position: center bottom; }
+/* a clear cover starts its picture under the header's frosted strip, so nothing in the picture is blurred; the
+   cover's own background shows behind the header, and a short cover crops the picture from the bottom */
+.cover[data-clear] img { top: var(--cover-clear, var(--space-96)); height: calc(100% - var(--cover-clear, var(--space-96))); object-position: center top; }
+/* a clear banner keeps its own shape below the strip: the cover grows by the strip's height instead of squeezing the picture */
+.cover[data-banner][data-clear] { box-sizing: content-box; padding-top: var(--cover-clear, var(--space-96)); min-height: 200px; }
 
 .layout {
   width: min(var(--page), calc(100% - 32px)); margin: 0 auto;
