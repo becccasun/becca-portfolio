@@ -17,7 +17,7 @@ const TYPE: { variant: TextVariant; figma: string; spec: string; sample: string 
   { variant: "display", figma: "Display", spec: "60 / 72, -1.2", sample: "Artful experiences" },
   { variant: "heading-1", figma: "Heading/1", spec: "40 / 48, -1.2", sample: "Loop Client Onboarding" },
   { variant: "heading-2", figma: "Heading/2", spec: "30 / 39, -0.6", sample: "Rebecca is a full-stack designer" },
-  { variant: "heading-3", figma: "Heading/3", spec: "28 / 34, -0.56", sample: "Loop design system and MCP" },
+  { variant: "heading-3", figma: "Heading/3", spec: "28 / 34, -0.56", sample: "Design MCP + Agentic Design System" },
   { variant: "quote", figma: "Quote", spec: "24 / 31, -0.48", sample: "I just want to see my money move." },
   { variant: "lead", figma: "Lead", spec: "20 / 28, -0.4", sample: "Twenty-three interviews, one question" },
   { variant: "body-large", figma: "Body/Large", spec: "17 / 27, -0.17", sample: "Case-study prose sits at seventeen pixels on twenty-seven." },

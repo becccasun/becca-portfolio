@@ -3,7 +3,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } f
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import Link from "next/link";
-import { works, moreWorks } from "@/content";
+import { works } from "@/content";
 import ChatMascot from "./ChatMascot";
 import dynamic from "next/dynamic";
 // The bar (and the liquid-gooey library under it) only loads the first time someone
@@ -60,7 +60,7 @@ const PAGE_FOR_TAG: Record<string, string> = {
   mhacks: "mhacks",
   agentmail: "agentmail",
 };
-const BY_SLUG = new Map([...works, ...moreWorks].filter((w) => !w.comingSoon).map((w) => [w.slug, w]));
+const BY_SLUG = new Map(works.filter((w) => !w.comingSoon).map((w) => [w.slug, w]));
 const TAG = /\[\[([a-z0-9-]+)\]\]/g;
 
 /** The answer's prose, without its card tags (or a tag still arriving mid-stream). */

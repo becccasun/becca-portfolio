@@ -6,7 +6,6 @@ import HeroCanvas from "@/components/HeroCanvas";
 import ZineField from "@/components/ZineField";
 import ComingSoonCard from "@/components/ComingSoonCard";
 import HoverClip from "@/components/HoverClip";
-import MoreWork from "@/components/MoreWork";
 import Reveal from "@/components/Reveal";
 import s from "./page.module.css";
 import { withBase } from "@/lib/base";
@@ -58,7 +57,6 @@ export default function Home() {
             );
           })}
         </section>
-        <MoreWork />
         </div>
       </main>
 

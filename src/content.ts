@@ -1,23 +1,14 @@
 // All copy and project data lives here. Everything is placeholder: swap in your own.
 
 // Selected works, in display order. Each opens /work/<slug>. Entries without an image show a
-// blank panel. `blurb` is the caption under the title. A `draft` entry stays out of the grid,
-// the chat cards and everything else until its case study is finished: delete the flag to publish.
-type Work = { slug: string; title: string; kicker?: string; blurb?: string; image?: string; video?: string; fit?: "contain"; bg?: string; pad?: string; comingSoon?: boolean; draft?: boolean };
-const workList: Work[] = [
-  { slug: "loop-onboarding", title: "Loop Client Onboarding", kicker: "PRODUCT DESIGN INTERN, SUMMER 2026", blurb: "I moved the eligibility check to the start and let the business registry fill in the form. Time to apply fell from 23 to 9 minutes in testing. Shipped.", image: "/works/loop-onboarding.jpg?v=2" },
-  { slug: "design-mcp", title: "Loop design system and MCP", kicker: "PRODUCT DESIGN INTERN, SUMMER 2026", blurb: "Loop's first design system, plus 15 Claude Code skills. 55 people have access and 20 to 30 use them regularly.", image: "/works/design-mcp.jpg" },
-  { slug: "horizon", title: "Horizon", kicker: "[ROLE], NASA SUITS [YEAR]", blurb: "An AI assistant for astronauts, designed for NASA's SUITS challenge. Presented to astronauts in Houston.", draft: true },
-  { slug: "rivet", title: "Rivet", kicker: "1ST PLACE OVERALL @ SOON, FALL 2026", blurb: "Describe a robot or upload a photo and get a 3D model. For a two-wheel rover it also gives a parts list, wiring and assembly steps. Built in 2 days.", image: "/work/rivet/thumb.jpg?v=2", video: "/work/rivet/hover.mp4" },
-  { slug: "mhacks", title: "MHacks 2026 brand and site", kicker: "DESIGN CHAIR, 2026", blurb: "Design chair for Michigan's hackathon. I designed and coded mhacks.org and two mini games. About 600 hackers came.", image: "/work/mhacks/hover-poster.jpg?v=4", video: "/work/mhacks/hover.mp4?v=4" },
-  { slug: "sentinel", title: "Sentinel", kicker: "[ROLE], RAMP HACKATHON [YEAR]", blurb: "A personal finance tool for consumers, built at Ramp's invite-only hackathon in NYC. [Result, if any.]", draft: true },
-];
-export const works = workList.filter((w) => !w.draft);
-
-// Older projects, off the grid. Their pages stay live, and the chat can still show their cards.
-export const moreWorks: Work[] = [
-  { slug: "feature-discovery", title: "Feature Discovery UX Research", kicker: "LEAD UX RESEARCHER AND PROJECT MANAGER, WINTER 2026", blurb: "Research for Embedder, a YC S25 startup. 23 sessions and 7 recommendations.", image: "/works/embedder.png" },
-  { slug: "agentmail", title: "AgentMail Product Demo", kicker: "PRODUCT DESIGNER, FALL 2025", blurb: "Interactive demo for AgentMail, a YC S25 email API for agents. Two-week design sprint.", image: "/works/agentmail.png" },
+// blank panel; kicker and blurb are optional.
+export const works: { slug: string; title: string; kicker?: string; blurb?: string; image?: string; video?: string; fit?: "contain"; bg?: string; pad?: string; comingSoon?: boolean }[] = [
+  { slug: "loop-onboarding", title: "Loop Client Onboarding", kicker: "PRODUCT DESIGN INTERN, SUMMER 2026", blurb: "Designing and prototyping an end-to-end fintech product onboarding flow.", image: "/works/loop-onboarding.jpg?v=2" },
+  { slug: "feature-discovery", title: "Feature Discovery UX Research", kicker: "LEAD UX RESEARCHER + PROJECT MANAGER, WINTER 2026", blurb: "Spearheaded high signal qualitative research & user interviews with Firmware Engineers", image: "/works/embedder.png" },
+  { slug: "rivet", title: "Rivet", kicker: "1ST PLACE OVERALL @ SOON, FALL 2026", blurb: "A hackathon-winning app that turns a sentence or a photo into a robot a beginner can build.", image: "/work/rivet/thumb.jpg?v=2", video: "/work/rivet/hover.mp4" },
+  { slug: "design-mcp", title: "Design MCP + Agentic Design System", kicker: "PRODUCT DESIGN INTERN, SUMMER 2026", blurb: "Building an original design skill MCP that operates autonomously with a refreshed token and component system.", image: "/works/design-mcp.jpg" },
+  { slug: "mhacks", title: "MHacks Design Suite", kicker: "DESIGN CHAIR, 2026", blurb: "Led a four-person team on one brand of flowers and ASCII across a website, two mini games, print, merch and stage", image: "/work/mhacks/hover-poster.jpg?v=4", video: "/work/mhacks/hover.mp4?v=4" },
+  { slug: "agentmail", title: "AgentMail Product Demo", kicker: "PRODUCT DESIGNER, FALL 2025", blurb: "Designed an interactive landing-page demo that shows an AI agent sending email from three perspectives", image: "/works/agentmail.png" },
 ];
 
 // The /grad page: six pieces for graduate school applications, in reading order. The wording is
