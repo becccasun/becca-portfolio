@@ -29,7 +29,8 @@ type Anim = { from: number; to: number; start: number; dur: number }; // angles 
 // Same feel as the old cubic-bezier(0.45, 0.05, 0.25, 1): a slow lift, a quick fall, a soft landing
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export default function FlipBook({ slug, pages, title }: { slug: string; pages: number; title: string }) {
+// aspect is the open spread's width over its height; the book keeps its width and takes its height from that.
+export default function FlipBook({ slug, pages, title, aspect }: { slug: string; pages: number; title: string; aspect: number }) {
   const leaves = Math.ceil(pages / 2);
   const [spread, setSpread] = useState(0); // 0 = closed on the cover, leaves = closed on the back
   const at = useRef(0); // the spread, readable from timers
@@ -204,7 +205,7 @@ export default function FlipBook({ slug, pages, title }: { slug: string; pages: 
 
   return (
     <div ref={stageRef} className={s.stage} onPointerEnter={onEnter} onPointerLeave={onLeave} onPointerDown={onDown}>
-      <div ref={bookRef} className={s.book}>
+      <div ref={bookRef} className={s.book} style={{ aspectRatio: aspect }}>
         <div ref={baseRef} className={s.base} aria-hidden />
         {mounted.map((j) => {
           const front = 2 * j + 1;

@@ -60,7 +60,7 @@ function Card({ it, style }: { it: PlayItem; style?: React.CSSProperties }) {
       {it.canvas ? (
         <ArtCanvas src={it.src} w={it.w} h={it.h} long={it.canvas.long} depth={it.canvas.depth} label={`${it.title}, ${it.note ?? "painting"}, ${it.date}`} />
       ) : it.book ? (
-        <FlipBook slug={it.book.slug} pages={it.book.pages} title={it.title} />
+        <FlipBook slug={it.book.slug} pages={it.book.pages} title={it.title} aspect={it.w / it.h} />
       ) : it.preview ? (
         <HoverClip src={it.src} clip={it.preview} alt={it.title} className={s.media} style={{ aspectRatio: `${it.w} / ${it.h}` }} />
       ) : (

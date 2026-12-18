@@ -8,7 +8,7 @@
 }
 
 .book {
-  position: absolute; left: 7%; top: 50%; width: 86%; aspect-ratio: 1280 / 909;
+  position: absolute; left: 7%; top: 50%; width: 86%; /* aspect-ratio comes from FlipBook.tsx */
   translate: -25% -50%; perspective: 2600px;
 }
 

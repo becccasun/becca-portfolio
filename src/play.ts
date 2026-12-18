@@ -10,7 +10,8 @@ export type PlayItem = {
   href?: string;
   preview?: string; // a muted clip that plays over the still image while the card is hovered
   poster?: string; // for type "video": its first frame, shown at once while the clip loads
-  book?: { slug: string; pages: number }; // a flip book from public/play/books/<slug>, shown instead of src
+  // A flip book from public/play/books/<slug>, shown instead of src. w and h are its open spread.
+  book?: { slug: string; pages: number };
   // A painting shown as a 3D stretched canvas. long = its longer side in inches, depth = its profile.
   // Canvas cards show only the date and medium; title is kept as the alt text.
   canvas?: { long: number; depth: number };
@@ -30,6 +31,8 @@ export const playItems: PlayItem[] = [
   { column: "digital", date: "Nov 2026", src: "/play/notebooks.mp4", poster: "/play/notebooks-poster.jpg", w: 960, h: 598, type: "video", title: "Internet Archive", note: "Work in progress. A digital library of my notebooks and publications, as books you can flip through." },
   { column: "digital", date: "2024", src: "/play/books/map-of-the-mind/001.webp", w: 1280, h: 909, title: "Map of the Mind", note: "Editorial Design Journal No. 1, made in InDesign in 2024", book: { slug: "map-of-the-mind", pages: 106 } },
   { column: "digital", date: "2025", src: "/play/books/agree-to-disagree/001.webp", w: 1280, h: 909, title: "Agree to Disagree", note: "Editorial Design Journal No. 2, made in InDesign in 2025", book: { slug: "agree-to-disagree", pages: 98 } },
+  { column: "digital", date: "2025", src: "/play/books/asquared-fall-2025/001.webp", w: 1280, h: 828, title: "A/Squared Magazine, Fall 2025", note: "Print issue, made in InDesign in 2025", book: { slug: "asquared-fall-2025", pages: 28 } },
+  { column: "digital", date: "2025", src: "/play/books/asquared-winter-2025/001.webp", w: 1280, h: 828, title: "A/Squared Magazine, Winter 2025", note: "Print issue, made in InDesign in 2025", book: { slug: "asquared-winter-2025", pages: 28 } },
   { column: "digital", date: "2026", src: "/play/kaleidoscope.jpg?v=2", w: 1600, h: 1135, title: "Kaleidoscope Glyph", note: "Personal project, react native" },
   { column: "digital", date: "Oct 2026", src: "/play/rivet-recap.mp4", poster: "/play/rivet-recap-poster.jpg", w: 960, h: 592, type: "video", title: "Rivet", note: "Rivet at SOON Hackathon. First place overall: prompt to hardware design in seconds." },
   { column: "digital", date: "2026", src: "/play/touchdesigner.mp4", poster: "/play/touchdesigner-poster.jpg", w: 960, h: 624, type: "video", title: "Hand tracking", note: "TouchDesigner + MediaPipe" },
